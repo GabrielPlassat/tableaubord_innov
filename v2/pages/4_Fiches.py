@@ -11,7 +11,7 @@ import commun
 importlib.reload(commun)  # Streamlit Cloud garde parfois l'ancienne version de commun.py en memoire
 from commun import NOMS_AIRES, ORDRE_AIRES, charger_fiches
 
-st.set_page_config(page_title="Fiches", page_icon="◈", layout="wide")
+
 st.title("Fiches")
 
 LENTILLES = {"TEC": "Techniques", "INF": "Infrastructures", "MON": "Monnaies et flux", "PUI": "Puissance",

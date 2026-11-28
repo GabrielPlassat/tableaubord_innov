@@ -13,7 +13,7 @@ importlib.reload(commun)  # Streamlit Cloud garde parfois l'ancienne version de 
 from commun import (NOMS_AIRES, ORDRE_AIRES, charger_executions, charger_fiches, charger_seuils,
                     charger_sources, charger_suivi_sources, regles_diversite)
 
-st.set_page_config(page_title="État du système", page_icon="◈", layout="wide")
+
 st.title("État du système")
 
 # ------------------------------------------------------------ dernières collectes
