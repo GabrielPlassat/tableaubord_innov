@@ -10,7 +10,7 @@ import json
 
 from commun import NOMS_AIRES, charger_etiquettes, charger_sujets
 
-st.set_page_config(page_title="Sujets", page_icon="◈", layout="wide")
+
 st.title("Sujets des 14 derniers jours")
 st.markdown(
     "Chaque nuit, chaque article jugé pertinent reçoit une **empreinte de sens**, calculée par un modèle "

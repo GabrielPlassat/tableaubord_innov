@@ -42,3 +42,21 @@ electricite-acces,Accès à l'électricité,worldbank,EG.ELC.ACCS.ZS,PAYS,INF,an
 electricite-renouvelable,Part des renouvelables dans l'électricité,owid,share-electricity-renewables,PAYS,MIL,an,%,oui,Our World in Data
 co2-par-habitant,Émissions de CO2 par habitant,owid,co-emissions-per-capita,PAYS,MIL,an,t par habitant,oui,Our World in Data
 fr-inflation,Inflation en France (glissement annuel),insee,001761313,EU,MON,mois,%,oui,INSEE BDM
+entreprise-nvidia,"Nvidia (puces d'IA, États-Unis)",yahoo,NVDA,US,TEC,jour,monnaie locale,oui,
+entreprise-tsmc,"TSMC (fonderie de puces, Taïwan)",yahoo,2330.TW,JK,TEC,jour,monnaie locale,oui,
+entreprise-samsung,Samsung Electronics (Corée du Sud),yahoo,005930.KS,JK,TEC,jour,monnaie locale,oui,
+entreprise-asml,"ASML (machines de lithographie, Pays-Bas)",yahoo,ASML.AS,EU,TEC,jour,monnaie locale,oui,
+entreprise-apple,Apple (États-Unis),yahoo,AAPL,US,TEC,jour,monnaie locale,oui,
+entreprise-microsoft,Microsoft (États-Unis),yahoo,MSFT,US,INF,jour,monnaie locale,oui,
+entreprise-alphabet,Alphabet - Google (États-Unis),yahoo,GOOGL,US,INF,jour,monnaie locale,oui,
+entreprise-tesla,Tesla (États-Unis),yahoo,TSLA,US,TEC,jour,monnaie locale,oui,
+entreprise-tencent,Tencent (Chine),yahoo,0700.HK,CN,INF,jour,monnaie locale,oui,
+entreprise-alibaba,Alibaba (Chine),yahoo,9988.HK,CN,INF,jour,monnaie locale,oui,
+entreprise-byd,"BYD (véhicules électriques, Chine)",yahoo,1211.HK,CN,TEC,jour,monnaie locale,oui,
+entreprise-catl,"CATL (batteries, Chine)",yahoo,300750.SZ,CN,TEC,jour,monnaie locale,oui,
+entreprise-toyota,Toyota (Japon),yahoo,7203.T,JK,TEC,jour,monnaie locale,oui,
+entreprise-reliance,Reliance Industries (Inde),yahoo,RELIANCE.NS,IN,MON,jour,monnaie locale,oui,
+entreprise-aramco,Saudi Aramco (Arabie saoudite),yahoo,2222.SR,GO,MIL,jour,monnaie locale,oui,
+entreprise-petrobras,Petrobras (Brésil),yahoo,PETR4.SA,LA,MIL,jour,monnaie locale,oui,
+entreprise-mtn,"MTN Group (télécoms, Afrique du Sud)",yahoo,MTN.JO,AF,INF,jour,monnaie locale,oui,
+entreprise-lvmh,LVMH (France),yahoo,MC.PA,EU,SOC,jour,monnaie locale,oui,

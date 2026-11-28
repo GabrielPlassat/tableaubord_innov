@@ -1,0 +1,166 @@
+"""Accueil : l'état des tensions et des marchés, d'un coup d'œil."""
+import importlib
+import json
+
+import commun
+
+importlib.reload(commun)  # Streamlit Cloud garde parfois l'ancienne version de commun.py en memoire
+import pandas as pd  # noqa: E402
+import plotly.graph_objects as go  # noqa: E402
+import streamlit as st  # noqa: E402
+
+from commun import AXES, NOMS_AIRES, ORDRE_AIRES, charger_series, lire_hf, lister_hf  # noqa: E402
+
+SCORE = {"A": -1.0, "B": 1.0, "LES_DEUX": 0.0, "DEPASSEMENT": 0.0}
+
+st.title("◈ Innovation Radar")
+if st.button("Recharger les données"):
+    lire_hf.clear()
+    lister_hf.clear()
+    charger_series.clear()
+    st.rerun()
+
+
+# ------------------------------------------------------------ tensions
+def axes_de(et: pd.DataFrame) -> pd.DataFrame:
+    """Une ligne par (sujet, axe, aire, pôle)."""
+    lignes = []
+    for _, r in et.iterrows():
+        if str(r.get("sujet_coherent", "True")).lower() == "false":
+            continue
+        for a in json.loads(r["axes"] or "[]"):
+            code = a.get("code")
+            if code not in AXES:
+                continue
+            par = a.get("par_aire") or []
+            if not par:
+                lignes.append({"sujet": r["titre"], "axe": code, "aire": "GLO", "pole": a.get("pole")})
+            for p in par:
+                lignes.append({"sujet": r["titre"], "axe": code, "aire": p.get("aire"), "pole": p.get("pole")})
+    return pd.DataFrame(lignes, columns=["sujet", "axe", "aire", "pole"])
+
+
+fichiers = [f for f in lister_hf("sujets/etiquettes_") if f.endswith(".parquet")]
+st.header("Les tensions du moment")
+if not fichiers:
+    st.info("Les tensions apparaîtront après le premier passage des agents (chaque lundi).")
+else:
+    date_t = fichiers[-1].split("_")[-1].removesuffix(".parquet")
+    et_t = lire_hf(fichiers[-1])
+    et_p = lire_hf(fichiers[-2]) if len(fichiers) > 1 else None
+    date_p = fichiers[-2].split("_")[-1].removesuffix(".parquet") if et_p is not None else None
+    ax_t = axes_de(et_t)
+    ax_p = axes_de(et_p) if et_p is not None else pd.DataFrame(columns=ax_t.columns)
+    st.caption(f"Lecture des agents du {date_t} sur {len(et_t)} sujets de la semaine"
+               + (f", comparée à celle du {date_p}." if date_p else ". La tendance apparaîtra à la lecture suivante.")
+               + " Une tension est d'autant plus présente que de nombreux sujets la mettent en jeu.")
+
+    # 1. Intensité et tendance par axe
+    n_t = ax_t.groupby("axe")["sujet"].nunique()
+    n_p = ax_p.groupby("axe")["sujet"].nunique() if len(ax_p) else pd.Series(dtype=int)
+    ordre = n_t.sort_values(ascending=False).index.tolist()
+    if not ordre:
+        st.info("Aucun axe de tension relevé dans la dernière lecture.")
+    else:
+        cols = st.columns(min(4, len(ordre)))
+        for i, code in enumerate(ordre[:8]):
+            a, b = AXES[code]
+            avant = int(n_p.get(code, 0)) if date_p else None
+            cols[i % len(cols)].metric(f"{code} · {a} ↔ {b}", f"{int(n_t[code])} sujets",
+                                       delta=(int(n_t[code]) - avant) if avant is not None else None,
+                                       help="Nombre de sujets de la semaine qui mettent cette opposition en jeu, "
+                                            "et écart avec la lecture précédente.")
+
+        # 2. Carte : pôle mis en avant par chaque aire, pour chaque axe
+        st.subheader("Qui penche de quel côté ?")
+        st.caption("Pour chaque axe et chaque aire de source : vers quel pôle les sources de cette aire font pencher "
+                   "les sujets de la semaine. Rouge : pôle A (à gauche dans la légende de l'axe) · Bleu : pôle B · "
+                   "Blanc : partagé ou les deux. Le chiffre est le nombre de sujets. Survolez une case pour le détail.")
+        sc = ax_t.assign(score=ax_t["pole"].map(SCORE)).dropna(subset=["score"])
+        aires = [a for a in ORDRE_AIRES if a in set(sc["aire"])]
+        moy = sc.pivot_table(index="axe", columns="aire", values="score", aggfunc="mean").reindex(index=ordre, columns=aires)
+        nb = sc.pivot_table(index="axe", columns="aire", values="sujet", aggfunc="nunique").reindex(index=ordre, columns=aires)
+        etiquettes_y = [f"{c} · {AXES[c][0]} ↔ {AXES[c][1]}" for c in ordre]
+        survol = [[f"{AXES[c][0]} (A) ↔ {AXES[c][1]} (B)<br>{NOMS_AIRES.get(a, a)} : "
+                   + ("pas de sujet" if pd.isna(nb.at[c, a]) else f"{int(nb.at[c, a])} sujet(s), penche "
+                      + ("vers A" if moy.at[c, a] < -0.3 else "vers B" if moy.at[c, a] > 0.3 else "des deux côtés"))
+                   for a in aires] for c in ordre]
+        fig = go.Figure(go.Heatmap(
+            z=moy.values, x=[NOMS_AIRES.get(a, a) for a in aires], y=etiquettes_y, zmin=-1, zmax=1,
+            colorscale=[[0, "#c0392b"], [0.5, "#f4f4f4"], [1, "#2c6fbb"]], showscale=False,
+            text=nb.fillna("").astype(str).replace("nan", "").values, texttemplate="%{text}",
+            hovertext=survol, hoverinfo="text"))
+        fig.update_layout(height=60 + 42 * len(ordre), margin=dict(l=10, r=10, t=10, b=10),
+                          yaxis=dict(autorange="reversed"), xaxis=dict(side="top"))
+        st.plotly_chart(fig, width="stretch")
+
+        # 3. Exemples de sujets par axe
+        with st.expander("Voir les sujets derrière chaque tension"):
+            for code in ordre:
+                sujets = ax_t[ax_t["axe"] == code]["sujet"].unique()[:6]
+                st.markdown(f"**{code} · {AXES[code][0]} ↔ {AXES[code][1]}**")
+                for s in sujets:
+                    st.markdown(f"- {s}")
+    libres = et_t[et_t["tension_libre"].astype(str) != ""]["tension_libre"].tolist() if "tension_libre" in et_t else []
+    if libres:
+        with st.expander(f"Tensions hors grille relevées cette semaine ({len(libres)})"):
+            for t in libres:
+                st.markdown(f"- {t}")
+
+# ------------------------------------------------------------ marchés
+st.header("Marchés")
+donnees, cat, info = charger_series()
+if donnees is None:
+    st.info(info)
+    st.stop()
+st.caption("Dernière valeur connue et variation sur 1 semaine et 1 mois. Flèche verte : hausse ; rouge : baisse. "
+           "Sources : Yahoo Finance, Banque centrale européenne, FMI. Détail dans « Marchés et séries ».")
+noms = cat.set_index("id")["nom"].to_dict()
+zones = cat.set_index("id")["zone"].to_dict()
+
+
+def variation(g: pd.Series, jours: int):
+    avant = g[g.index <= g.index[-1] - pd.Timedelta(days=jours)]
+    return None if avant.empty or avant.iloc[-1] == 0 else g.iloc[-1] / avant.iloc[-1] - 1
+
+
+def bloc(prefixe: str, titre: str, par_ligne: int = 5, format_valeur="{:,.0f}"):
+    ids = [i for i in cat["id"] if i.startswith(prefixe)]
+    d = donnees[donnees["serie_id"].isin(ids)].copy()
+    if d.empty:
+        return
+    st.subheader(titre)
+    d["date"] = pd.to_datetime(d["date"])
+    lignes = []
+    for sid, g in d.sort_values("date").groupby("serie_id"):
+        g = g.set_index("date")["valeur"]
+        lignes.append((sid, g, variation(g, 7), variation(g, 30)))
+    lignes.sort(key=lambda x: ORDRE_AIRES.index(zones.get(x[0])) if zones.get(x[0]) in ORDRE_AIRES else 99)
+    for i in range(0, len(lignes), par_ligne):
+        cols = st.columns(par_ligne)
+        for c, (sid, g, v7, v30) in zip(cols, lignes[i:i + par_ligne]):
+            nom = noms.get(sid, sid)
+            c.metric(nom, format_valeur.format(g.iloc[-1]).replace(",", " "),
+                     delta=None if v7 is None else f"{v7:+.1%} sur 7 j",
+                     help=f"{NOMS_AIRES.get(zones.get(sid), '')} · au {g.index[-1].date()} · "
+                          + ("" if v30 is None else f"{v30:+.1%} sur 30 jours"))
+            c.plotly_chart(go.Figure(go.Scatter(y=g.tail(90).values, mode="lines",
+                                                line=dict(width=1.5, color="#2c6fbb" if (v30 or 0) >= 0 else "#c0392b")))
+                           .update_layout(height=60, margin=dict(l=0, r=0, t=0, b=0),
+                                          xaxis=dict(visible=False), yaxis=dict(visible=False)),
+                           width="stretch", config={"displayModeBar": False}, key=f"spark-{sid}")
+
+
+bloc("bourse-", "Bourses du monde")
+bloc("matiere-", "Matières premières", par_ligne=3, format_valeur="{:,.2f}")
+bloc("entreprise-", "Grandes entreprises", format_valeur="{:,.1f}")
+r = donnees[donnees["serie_id"].str.startswith("reserves-")]
+if len(r):
+    st.subheader("Monnaies : part dans les réserves de change mondiales (FMI)")
+    cols = st.columns(3)
+    for c, (sid, g) in zip(cols, r.sort_values("date").groupby("serie_id")):
+        g = g.set_index("date")["valeur"]
+        delta = g.iloc[-1] - g.iloc[-5] if len(g) > 4 else None
+        c.metric(noms.get(sid, sid).replace("Part du ", "").replace("Part de l'", "").replace(" dans les réserves de change mondiales", ""),
+                 f"{g.iloc[-1]:.1f} %", delta=None if delta is None else f"{delta:+.1f} pt sur 1 an",
+                 help=f"au {g.index[-1]}")

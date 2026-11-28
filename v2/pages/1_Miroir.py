@@ -14,7 +14,7 @@ from commun import (NOMS_AIRES, ORDRE_AIRES, charger_audit, charger_seuils,
                     charger_sources, indicateur_diversite, parts_par_aire,
                     regles_diversite)
 
-st.set_page_config(page_title="Miroir · Innovation Radar", page_icon="◈", layout="wide")
+
 
 sources = charger_sources()
 seuils = charger_seuils()

@@ -1,36 +1,22 @@
-"""Innovation Radar v2 - page d'accueil (sera le cockpit a partir du Sprint 5)."""
+"""Innovation Radar v2 : point d'entrée de l'application (menu et ordre des écrans)."""
 import streamlit as st
 
-import importlib
+st.set_page_config(page_title="Innovation Radar", page_icon="◈", layout="wide")
 
-import commun
-
-importlib.reload(commun)  # Streamlit Cloud garde parfois l'ancienne version de commun.py en memoire
-from commun import charger_seuils, charger_sources, indicateur_diversite, parts_par_aire
-
-st.set_page_config(page_title="Innovation Radar v2", page_icon="◈", layout="wide")
-
-sources = charger_sources()
-actives = sources[sources["actif"].str.lower() == "oui"]
-seuils = charger_seuils()
-texte, *_ = indicateur_diversite(parts_par_aire(actives), seuils["diversite"]["seuil_aire_visible"])
-
-st.title("◈ Innovation Radar v2")
-st.caption(f"Diversité des sources actives : {texte}")
-
-st.markdown(
-    """
-Version 2 en construction. **Sprint 2 : la collecte automatique.**
-
-- **Miroir** (menu de gauche) : d'où viennent les sources, dans quelles langues, avec quel lien au pouvoir.
-- Le registre se modifie dans `config/sources.csv`, depuis le site de GitHub.
-- **État du système** : les collectes (toutes les 6 heures), les sources en échec, les fiches du mois.
-- L'état des flux est aussi vérifié chaque lundi par la tâche « Audit des sources ».
-
-Les autres écrans arrivent aux sprints suivants (voir `docs/`).
-"""
-)
-c1, c2, c3 = st.columns(3)
-c1.metric("Sources actives", len(actives))
-c2.metric("Langues", actives["langue"].nunique())
-c3.metric("Pays", actives.loc[actives["pays"] != "", "pays"].nunique())
+pages = {
+    "Lire": [
+        st.Page("pages/0_Tableau_de_bord.py", title="Accueil", icon="🧭", default=True),
+        st.Page("pages/4_Fiches.py", title="Fiches", icon="🗂️"),
+        st.Page("pages/5_Sujets.py", title="Sujets", icon="🌐"),
+        st.Page("pages/3_Marches_et_series.py", title="Marchés et séries", icon="📈"),
+    ],
+    "Comprendre": [
+        st.Page("pages/6_Lexique.py", title="Lexique", icon="📖"),
+        st.Page("pages/8_Informations_generales.py", title="Informations générales", icon="ℹ️"),
+    ],
+    "Coulisses": [
+        st.Page("pages/1_Miroir.py", title="Miroir des sources", icon="🪞"),
+        st.Page("pages/2_Etat_du_systeme.py", title="État du système", icon="⚙️"),
+    ],
+}
+st.navigation(pages, position="sidebar").run()

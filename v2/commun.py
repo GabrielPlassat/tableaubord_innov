@@ -175,3 +175,59 @@ def charger_etiquettes():
         return pd.read_parquet(hf_hub_download(depot, "sujets/etiquettes.parquet", repo_type="dataset", token=jeton)), depot
     except Exception as e:  # noqa: BLE001
         return None, f"Pas encore d'étiquettes ({type(e).__name__}) : elles sont produites chaque lundi."
+
+
+# ---------------------------------------------------------------- lecture generique sur Hugging Face
+
+def _depot_hf(jeton):
+    from huggingface_hub import HfApi
+    with open(RACINE / "config" / "stockage.yaml", encoding="utf-8") as f:
+        conf = yaml.safe_load(f)
+    return conf.get("depot_hf") or f'{HfApi(token=jeton).whoami()["name"]}/{conf["nom_par_defaut"]}'
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def lister_hf(prefixe: str) -> list:
+    """Fichiers du jeu de donnees dont le chemin commence par prefixe (tries)."""
+    jeton = _jeton_hf()
+    if not jeton:
+        dossier = RACINE / "donnees_locales"
+        return sorted(str(p.relative_to(dossier)) for p in dossier.glob(prefixe + "*")) if dossier.exists() else []
+    from huggingface_hub import HfApi
+    try:
+        return sorted(f for f in HfApi(token=jeton).list_repo_files(_depot_hf(jeton), repo_type="dataset")
+                      if f.startswith(prefixe))
+    except Exception:  # noqa: BLE001
+        return []
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def lire_hf(chemin: str):
+    """Un fichier parquet du jeu de donnees, ou None."""
+    jeton = _jeton_hf()
+    if not jeton:
+        f = RACINE / "donnees_locales" / chemin
+        return pd.read_parquet(f) if f.exists() else None
+    from huggingface_hub import hf_hub_download
+    try:
+        return pd.read_parquet(hf_hub_download(_depot_hf(jeton), chemin, repo_type="dataset", token=jeton))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+AXES = {
+    "T01": ("Urgence écologique", "Urgence sociale et droit au développement"),
+    "T02": ("Croissance comme but", "Autres finalités"),
+    "T03": ("Solution par la technique", "Sobriété et critique de la technique"),
+    "T04": ("Coordination par le marché", "État stratège"),
+    "T05": ("Propriété exclusive", "Communs et ouverture"),
+    "T06": ("Performance et optimisation", "Robustesse"),
+    "T07": ("Ordre à prétention universelle", "Monde pluriel et multi-alignement"),
+    "T08": ("Interdépendance", "Souveraineté et relocalisation"),
+    "T09": ("Accomplissement de soi", "Appartenances et devoirs"),
+    "T10": ("Centres connectés", "Périphéries"),
+    "T11": ("Contrôle et sécurité", "Libertés et vie privée"),
+    "T12": ("Automatisation qui remplace", "Travail humain préservé ou augmenté"),
+    "T13": ("Générations installées", "Générations entrantes"),
+    "T14": ("Natalisme et famille comme institution", "Émancipation et égalité de genre"),
+}
