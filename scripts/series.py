@@ -150,7 +150,7 @@ def eurostat(code, _pays):
     temps = {v: k for k, v in j["dimension"]["time"]["category"]["index"].items()}
     lignes = [(temps[int(i)], v) for i, v in j["value"].items() if v is not None]
     if not lignes:
-        raise RuntimeError("aucune donnee")
+        raise RuntimeError(f"aucune donnee ; dimensions : {tailles}")
     return pd.DataFrame(lignes, columns=["date", "valeur"]).assign(pays="")[["pays", "date", "valeur"]]
 
 
