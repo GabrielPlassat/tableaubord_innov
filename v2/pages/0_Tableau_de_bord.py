@@ -138,11 +138,6 @@ else:
                 st.markdown(f"**{axe_md(code)}**")
                 for s in sujets:
                     st.markdown(f"- {s}")
-    libres = et_t[et_t["tension_libre"].astype(str) != ""]["tension_libre"].tolist() if "tension_libre" in et_t else []
-    if libres:
-        with st.expander(f"Tensions hors grille relevées cette semaine ({len(libres)})"):
-            for t in libres:
-                st.markdown(f"- {t}")
 
 # ------------------------------------------------------------ marchés
 st.header("Marchés")
