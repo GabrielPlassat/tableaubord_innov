@@ -76,8 +76,16 @@ def bloc_tensions(stock) -> tuple[str, str]:
     if libres:
         t.append("\nTensions hors grille : " + " | ".join(libres[:10]))
     if "precipitation" in et:
-        p = et["precipitation"].value_counts()
-        t.append("\nSignaux de précipitation : " + ", ".join(f"{k} ×{v}" for k, v in p.items()))
+        libelles = {"OFFRE": "une solution progresse (coût, disponibilité, fournisseurs) sans demande encore visible",
+                    "BESOIN": "un besoin s'exprime sans solution encore disponible ou abordable",
+                    "CATALYSEUR": "un événement lève le dernier obstacle entre une solution et un besoin"}
+        p = et[et["precipitation"].isin(libelles)]
+        t.append(f"\nRENCONTRES ENTRE UNE SOLUTION ET UN BESOIN (« précipitations ») : {len(p)} sujets sur {len(et)} "
+                 "en montrent un signe ; les autres n'en montrent aucun.")
+        for _, r in p.head(12).iterrows():
+            d = json.loads(r.get("precipitation_detail") or "{}")
+            quoi = " ; ".join(str(d[k]) for k in ("objet", "zone") if d.get(k))
+            t.append(f"  - {r['titre']} : {libelles[r['precipitation']]}" + (f" ({quoi})" if quoi else ""))
     return date, "\n".join(t)
 
 

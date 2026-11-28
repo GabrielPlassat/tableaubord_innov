@@ -35,6 +35,43 @@ if st.button("Recharger les données"):
     st.rerun()
 
 
+# ------------------------------------------------------------ volume traité
+def pays_de(serie: pd.Series) -> set:
+    return {x.strip() for v in serie.fillna("") for x in str(v).split(";") if x.strip()}
+
+
+fichiers = [f for f in lister_hf("sujets/etiquettes_") if f.endswith(".parquet")]
+et_t = lire_hf(fichiers[-1]) if fichiers else None
+date_t = fichiers[-1].split("_")[-1].removesuffix(".parquet") if fichiers else pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+ids = {i for v in et_t.get("ids", pd.Series(dtype=str)).fillna("") for i in str(v).split(";") if i} if et_t is not None else set()
+fin = pd.Timestamp(date_t)
+debut = fin - pd.Timedelta(days=14)
+morceaux = []
+for mois in sorted({f"{fin:%Y-%m}", f"{debut:%Y-%m}"}):
+    fi, _ = charger_fiches(mois)
+    if fi is not None:
+        morceaux.append(fi)
+fenetre = pd.concat(morceaux, ignore_index=True) if morceaux else pd.DataFrame()
+pays_sujets = set()
+if len(fenetre):
+    dc = pd.to_datetime(fenetre["date_collecte"], errors="coerce", utc=True).dt.tz_localize(None)
+    fenetre = fenetre[(dc >= debut) & (dc < fin + pd.Timedelta(days=1))]
+    fiches = fenetre[fenetre.get("resume", pd.Series("", index=fenetre.index)).fillna("").astype(str).str.len() > 0]
+    if "pays" in fenetre:
+        pays_sujets = pays_de(fenetre.loc[fenetre["id"].isin(ids), "pays"])
+    st.caption(f"Volume traité du {debut:%d/%m} au {fin:%d/%m/%Y} (14 jours, la fenêtre des sujets)")
+    c = st.columns(5)
+    c[0].metric("Articles collectés", f"{len(fenetre):,}".replace(",", " "),
+                help="Articles lus dans les flux RSS et GDELT, après dédoublonnage.")
+    c[1].metric("Journaux et sources", f"{fenetre['source_nom'].nunique():,}".replace(",", " "),
+                help="Nombre de journaux, agences, sites et institutions différents.")
+    c[2].metric("Aires du monde", fenetre["aire_source"].nunique(), help="Aires d'origine des sources.")
+    c[3].metric("Pays cités", len(pays_de(fiches["pays"])) if "pays" in fiches else 0,
+                help="Pays dont parlent les articles qui ont reçu une fiche.")
+    c[4].metric("Fiches rédigées", f"{len(fiches):,}".replace(",", " "),
+                help=f"Articles résumés et classés par Albert. Les agents ont lu {len(et_t) if et_t is not None else 0} "
+                     f"sujets regroupant {len(ids):,} articles.".replace(",", " "))
+
 # ------------------------------------------------------------ synthèse
 synthese = lire_texte_hf("synthese/derniere.md")
 st.header("La semaine vue d'Europe")
@@ -67,28 +104,17 @@ def axes_de(et: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(lignes, columns=["sujet", "axe", "aire", "pole"])
 
 
-fichiers = [f for f in lister_hf("sujets/etiquettes_") if f.endswith(".parquet")]
 st.header("Les tensions du moment")
 if not fichiers:
     st.info("Les tensions apparaîtront après le premier passage des agents (chaque lundi).")
 else:
-    date_t = fichiers[-1].split("_")[-1].removesuffix(".parquet")
-    et_t = lire_hf(fichiers[-1])
     et_p = lire_hf(fichiers[-2]) if len(fichiers) > 1 else None
     date_p = fichiers[-2].split("_")[-1].removesuffix(".parquet") if et_p is not None else None
     ax_t = axes_de(et_t)
     ax_p = axes_de(et_p) if et_p is not None else pd.DataFrame(columns=ax_t.columns)
-    ids = {i for v in et_t.get("ids", pd.Series(dtype=str)).fillna("") for i in str(v).split(";") if i}
-    pays = set()
-    d = pd.Timestamp(date_t)
-    for mois in sorted({f"{d:%Y-%m}", f"{d - pd.Timedelta(days=15):%Y-%m}"}):
-        fi, _ = charger_fiches(mois)
-        if fi is not None and "pays" in fi.columns:
-            for v in fi.loc[fi["id"].isin(ids), "pays"].fillna(""):
-                pays.update(x.strip() for x in str(v).split(";") if x.strip())
     base = f"{len(ids):,} articles".replace(",", " ") if ids else "leurs articles"
-    if pays:
-        base += f" dans {len(pays)} pays"
+    if pays_sujets:
+        base += f" dans {len(pays_sujets)} pays"
     st.caption(f"Lecture des agents du {date_t} sur {len(et_t)} sujets de la semaine à partir de {base}"
                + (f", comparée à celle du {date_p}." if date_p else ".")
                + " L'analyse de plusieurs tensions est présentée ci-dessous.")
