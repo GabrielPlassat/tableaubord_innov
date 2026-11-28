@@ -45,9 +45,9 @@ roger-spitz,,2026-11-14,HTTP 404,0,ECHEC
 tim-o-reilly,2026-11-28,,,3,OK
 kai-fu-lee,2026-11-28,,,0,OK
 rui-ma,,2026-11-14,HTTP 404,0,ECHEC
-zeyi-yang,2026-11-27,2026-11-28,HTTP 403,0,ECHEC
+zeyi-yang,2026-11-28,,,0,OK
 scott-galloway,2026-11-28,,,0,OK
-cory-doctorow,2026-11-28,,,5,OK
+cory-doctorow,2026-11-28,,,6,OK
 tomi-adeyrun,,2026-11-14,HTTP 403,0,ECHEC
 andile-masuku,,2026-11-14,Aucun article lisible,0,ECHEC
 rebecca-enonchong,,2026-11-14,HTTP 404,0,ECHEC
@@ -105,15 +105,15 @@ scroll-in,2026-11-28,,,100,OK
 the-wire,,2026-11-14,Aucun article lisible,0,ECHEC
 mongabay-india,2026-11-28,,,11,OK
 amar-ujala,2026-11-28,,,11,OK
-dawn,2026-11-28,,,28,OK
+dawn,2026-11-28,,,26,OK
 the-daily-star-bangladesh,2026-11-28,,,0,OK
 mongabay-indonesia,2026-11-28,,,20,OK
-cnn-indonesia,2026-11-28,,,100,OK
+cnn-indonesia,2026-11-28,,,10,OK
 vnexpress,2026-11-28,,,47,OK
 rappler,2026-11-28,,,10,OK
 cna-channel-newsasia,2026-11-28,,,20,OK
 allafrica-derniers-titres,2026-11-28,,,33,OK
-premium-times,2026-11-27,2026-11-28,Aucun article lisible,0,ECHEC
+premium-times,2026-11-28,,,15,OK
 techcabal,2026-11-28,,,10,OK
 daily-maverick,2026-11-28,,,50,OK
 the-conversation-africa,2026-11-28,,,16,OK
@@ -125,15 +125,15 @@ folha-de-s-paulo,2026-11-28,,,100,OK
 ciper-chile,2026-11-28,,,16,OK
 el-desconcierto,,2026-11-14,HTTP 404,0,ECHEC
 animal-politico,,2026-11-14,HTTP 504,0,SIGNALEE
-attaqa,2026-11-28,,,10,OK
+attaqa,2026-11-28,,,9,OK
 al-jazeera-english,2026-11-28,,,25,OK
 the-national-eau,2026-11-28,,,100,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 mada-masr,2026-11-28,,,0,OK
-tass,2026-11-28,,,100,OK
+tass,2026-11-28,,,75,OK
 kommersant,2026-11-28,,,100,OK
 meduza,2026-11-28,,,30,OK
-global-voices,2026-11-28,,,8,OK
+global-voices,2026-11-28,,,9,OK
 global-voices-en-francais,2026-11-28,,,4,OK
-dialogue-earth,2026-11-28,,,4,OK
+dialogue-earth,2026-11-28,,,5,OK
 dialogue-earth-en-espagnol,2026-11-28,,,2,OK
