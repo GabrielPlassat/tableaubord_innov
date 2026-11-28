@@ -83,7 +83,9 @@ Pour chaque sujet, les agents disent **quel pôle chaque aire met en avant**, sa
 « Les deux » veut dire que les sources tiennent les deux pôles ; « dépassement » qu'un acteur prétend sortir
 du dilemme. Les axes T12 à T14 sont encore « observés » : on vérifie qu'ils tiennent.
 """)
-    st.table({"Code": list(AXES), "Pôle A": [a for a, _ in AXES.values()], "Pôle B": [b for _, b in AXES.values()]})
+    st.markdown("| Code | :red[Pôle A] | :blue[Pôle B] |\n|---|---|---|\n"
+                + "\n".join(f"| {c} | :red[{a}] | :blue[{b}] |" for c, (a, b) in AXES.items()))
+    st.caption("Sur l'accueil, le pôle A est toujours en rouge et le pôle B en bleu.")
     st.markdown("""
 **Pourquoi ces 14 axes ?** Ils généralisent des débats souvent pensés en termes occidentaux.
 Par exemple, T01 élargit « fin du monde / fin du mois » au droit au développement ; T07 reformule

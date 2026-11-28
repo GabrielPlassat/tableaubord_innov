@@ -1,7 +1,7 @@
 """Series chiffrees : bourses (Yahoo Finance), changes, reserves, demographie, energie (Sprint 2 bis).
 
 Lit config/series.csv et config/series_pays.yaml, interroge les API ouvertes
-(Stooq, BCE, FMI, Banque mondiale, Our World in Data, INSEE), et range tout dans
+(Yahoo, BCE, FMI, Banque mondiale, Our World in Data, INSEE, FRED, Eurostat, FMI PortWatch), et range tout dans
 le jeu de donnees Hugging Face prive : series/donnees.parquet (format long :
 serie_id, pays, date, valeur). Sans HF_TOKEN : donnees_locales/series/.
 
@@ -127,7 +127,62 @@ def yahoo(code, _pays):
     return pd.DataFrame({"pays": "", "date": cloture.index.strftime("%Y-%m-%d"), "valeur": cloture.values})
 
 
-SOURCES = {"yahoo": yahoo, "stooq": stooq, "ecb": ecb, "imf": imf, "worldbank": worldbank, "owid": owid, "insee": insee}
+def fred(code, _pays):
+    """Banque federale de Saint-Louis (FRED) : fichier CSV public, sans cle."""
+    r = get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": code, "cosd": DEPUIS})
+    df = pd.read_csv(io.StringIO(r.text))
+    return pd.DataFrame({"pays": "", "date": df.iloc[:, 0].astype(str), "valeur": df.iloc[:, 1]})
+
+
+def eurostat(code, _pays):
+    """Eurostat (JSON-stat). code = jeu?dimension=valeur&... ; toutes les dimensions sauf le temps filtrees a une valeur."""
+    jeu, _, filtres = code.partition("?")
+    params = dict(p.split("=", 1) for p in filtres.split("&") if p)
+    params["sinceTimePeriod"] = DEPUIS[:4]
+    r = get(f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{jeu}", params=params)
+    j = r.json()
+    if "value" not in j:
+        raise RuntimeError(f"reponse inattendue : {str(j)[:150]}")
+    tailles = dict(zip(j["id"], j["size"]))
+    trop = {d: n for d, n in tailles.items() if d != "time" and n > 1}
+    if trop:
+        raise RuntimeError(f"dimensions a filtrer : {trop}")
+    temps = {v: k for k, v in j["dimension"]["time"]["category"]["index"].items()}
+    for k, t in temps.items():                 # 2026-Q1 -> 2026-01 (debut du trimestre), pour les graphiques
+        if "-Q" in t:
+            a, q = t.split("-Q")
+            temps[k] = f"{a}-{3 * int(q) - 2:02d}"
+    lignes = [(temps[int(i)], v) for i, v in j["value"].items() if v is not None]
+    if not lignes:
+        raise RuntimeError(f"aucune donnee ; dimensions : {tailles}")
+    return pd.DataFrame(lignes, columns=["date", "valeur"]).assign(pays="")[["pays", "date", "valeur"]]
+
+
+def portwatch(code, _pays):
+    """FMI PortWatch : passages quotidiens de navires dans un detroit ou canal (code = nom ou partie du nom)."""
+    url = ("https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/"
+           "Daily_Chokepoints_Data/FeatureServer/0/query")
+    lignes, debut = [], 0
+    while True:
+        r = get(url, params={"where": f"portname LIKE '%{code}%' AND year >= 2023", "outFields": "date,year,month,day,n_total",
+                             "orderByFields": "year,month,day", "resultOffset": debut, "resultRecordCount": 2000, "f": "json"})
+        j = r.json()
+        if "error" in j:
+            raise RuntimeError(str(j["error"])[:150])
+        f = [x["attributes"] for x in j.get("features", [])]
+        lignes += f
+        if not f or not j.get("exceededTransferLimit"):
+            break
+        debut += len(f)
+    if not lignes:
+        raise RuntimeError("aucun passage trouve pour ce nom")
+    d = pd.DataFrame(lignes)
+    d["date"] = pd.to_datetime(dict(year=d["year"], month=d["month"], day=d["day"])).dt.strftime("%Y-%m-%d")
+    return d.groupby("date", as_index=False)["n_total"].sum().rename(columns={"n_total": "valeur"}).assign(pays="")[["pays", "date", "valeur"]]
+
+
+SOURCES = {"yahoo": yahoo, "stooq": stooq, "ecb": ecb, "imf": imf, "worldbank": worldbank, "owid": owid, "insee": insee,
+           "fred": fred, "eurostat": eurostat, "portwatch": portwatch}
 
 
 # ---------------------------------------------------------------- stockage

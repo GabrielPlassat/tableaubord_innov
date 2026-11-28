@@ -9,17 +9,44 @@ import pandas as pd  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
 
-from commun import AXES, NOMS_AIRES, ORDRE_AIRES, charger_fiches, charger_series, lire_hf, lister_hf  # noqa: E402
+from commun import AXES, NOMS_AIRES, ORDRE_AIRES, charger_fiches, charger_series, lire_hf, lire_texte_hf, lister_hf  # noqa: E402
 
 SCORE = {"A": -1.0, "B": 1.0, "LES_DEUX": 0.0, "DEPASSEMENT": 0.0}
+ROUGE, BLEU = "#c0392b", "#2c6fbb"
+
+
+def axe_md(code):
+    """Libellé d'un axe pour Streamlit : pôle A en rouge, pôle B en bleu."""
+    a, b = AXES[code]
+    return f"{code} · :red[{a}] ↔ :blue[{b}]"
+
+
+def axe_html(code):
+    """Même libellé pour les graphiques plotly."""
+    a, b = AXES[code]
+    return f"{code} · <span style='color:{ROUGE}'>{a}</span> ↔ <span style='color:{BLEU}'>{b}</span>"
 
 st.title("◈ Innovation Radar")
 if st.button("Recharger les données"):
     lire_hf.clear()
+    lire_texte_hf.clear()
     lister_hf.clear()
     charger_series.clear()
     st.rerun()
 
+
+# ------------------------------------------------------------ synthèse
+synthese = lire_texte_hf("synthese/derniere.md")
+st.header("La semaine vue d'Europe")
+if synthese:
+    entete, _, corps = synthese.partition("-->")
+    date_s = entete.split("synthese du ")[-1].split(" ;")[0] if "synthese du" in entete else ""
+    st.caption(f"Synthèse rédigée par Claude Opus le {date_s}, à partir des tensions, des marchés et des flux "
+               "logistiques ci-dessous. Une lecture, pas une vérité : vérifiez les chiffres dans les blocs suivants.")
+    with st.container(border=True):
+        st.markdown(corps.strip() if corps else synthese)
+else:
+    st.info("La synthèse apparaîtra après le prochain passage des agents (chaque lundi).")
 
 # ------------------------------------------------------------ tensions
 def axes_de(et: pd.DataFrame) -> pd.DataFrame:
@@ -75,9 +102,8 @@ else:
     else:
         cols = st.columns(min(4, len(ordre)))
         for i, code in enumerate(ordre[:8]):
-            a, b = AXES[code]
             avant = int(n_p.get(code, 0)) if date_p else None
-            cols[i % len(cols)].metric(f"{code} · {a} ↔ {b}", f"{int(n_t[code])} sujets",
+            cols[i % len(cols)].metric(axe_md(code), f"{int(n_t[code])} sujets",
                                        delta=(int(n_t[code]) - avant) if avant is not None else None,
                                        help="Nombre de sujets de la semaine qui mettent cette opposition en jeu, "
                                             "et écart avec la lecture précédente.")
@@ -85,20 +111,20 @@ else:
         # 2. Carte : pôle mis en avant par chaque aire, pour chaque axe
         st.subheader("Qui penche de quel côté ?")
         st.caption("Pour chaque axe et chaque aire de source : vers quel pôle les sources de cette aire font pencher "
-                   "les sujets de la semaine. Rouge : pôle A (à gauche dans la légende de l'axe) · Bleu : pôle B · "
+                   "les sujets de la semaine. :red[Rouge : pôle A] · :blue[Bleu : pôle B] · "
                    "Blanc : partagé ou les deux. Le chiffre est le nombre de sujets. Survolez une case pour le détail.")
         sc = ax_t.assign(score=ax_t["pole"].map(SCORE)).dropna(subset=["score"])
         aires = [a for a in ORDRE_AIRES if a in set(sc["aire"])]
         moy = sc.pivot_table(index="axe", columns="aire", values="score", aggfunc="mean").reindex(index=ordre, columns=aires)
         nb = sc.pivot_table(index="axe", columns="aire", values="sujet", aggfunc="nunique").reindex(index=ordre, columns=aires)
-        etiquettes_y = [f"{c} · {AXES[c][0]} ↔ {AXES[c][1]}" for c in ordre]
-        survol = [[f"{AXES[c][0]} (A) ↔ {AXES[c][1]} (B)<br>{NOMS_AIRES.get(a, a)} : "
+        etiquettes_y = [axe_html(c) for c in ordre]
+        survol = [[f"<span style='color:{ROUGE}'>{AXES[c][0]} (A)</span> ↔ <span style='color:{BLEU}'>{AXES[c][1]} (B)</span><br>{NOMS_AIRES.get(a, a)} : "
                    + ("pas de sujet" if pd.isna(nb.at[c, a]) else f"{int(nb.at[c, a])} sujet(s), penche "
                       + ("vers A" if moy.at[c, a] < -0.3 else "vers B" if moy.at[c, a] > 0.3 else "des deux côtés"))
                    for a in aires] for c in ordre]
         fig = go.Figure(go.Heatmap(
             z=moy.values, x=[NOMS_AIRES.get(a, a) for a in aires], y=etiquettes_y, zmin=-1, zmax=1,
-            colorscale=[[0, "#c0392b"], [0.5, "#f4f4f4"], [1, "#2c6fbb"]], showscale=False,
+            colorscale=[[0, ROUGE], [0.5, "#f4f4f4"], [1, BLEU]], showscale=False,
             text=nb.fillna("").astype(str).replace("nan", "").values, texttemplate="%{text}",
             hovertext=survol, hoverinfo="text"))
         fig.update_layout(height=60 + 42 * len(ordre), margin=dict(l=10, r=10, t=10, b=10),
@@ -109,14 +135,9 @@ else:
         with st.expander("Voir les sujets derrière chaque tension"):
             for code in ordre:
                 sujets = ax_t[ax_t["axe"] == code]["sujet"].unique()[:6]
-                st.markdown(f"**{code} · {AXES[code][0]} ↔ {AXES[code][1]}**")
+                st.markdown(f"**{axe_md(code)}**")
                 for s in sujets:
                     st.markdown(f"- {s}")
-    libres = et_t[et_t["tension_libre"].astype(str) != ""]["tension_libre"].tolist() if "tension_libre" in et_t else []
-    if libres:
-        with st.expander(f"Tensions hors grille relevées cette semaine ({len(libres)})"):
-            for t in libres:
-                st.markdown(f"- {t}")
 
 # ------------------------------------------------------------ marchés
 st.header("Marchés")
@@ -135,8 +156,8 @@ def variation(g: pd.Series, jours: int):
     return None if avant.empty or avant.iloc[-1] == 0 else g.iloc[-1] / avant.iloc[-1] - 1
 
 
-def bloc(prefixe: str, titre: str, par_ligne: int = 5, format_valeur="{:,.0f}"):
-    ids = [i for i in cat["id"] if i.startswith(prefixe)]
+def bloc(prefixe: str, titre: str, par_ligne: int = 5, format_valeur="{:,.0f}", ids=None):
+    ids = ids if ids is not None else [i for i in cat["id"] if i.startswith(prefixe)]
     d = donnees[donnees["serie_id"].isin(ids)].copy()
     if d.empty:
         return
@@ -175,3 +196,77 @@ if len(r):
         c.metric(noms.get(sid, sid).replace("Part du ", "").replace("Part de l'", "").replace(" dans les réserves de change mondiales", ""),
                  f"{g.iloc[-1]:.1f} %", delta=None if delta is None else f"{delta:+.1f} pt sur 1 an",
                  help=f"au {g.index[-1]}")
+
+
+# ------------------------------------------------------------ flux logistiques
+st.header("Flux logistiques")
+st.caption("Mer : navires passant chaque jour par les grands détroits et canaux (FMI PortWatch, d'après les balises AIS), "
+           "moyenne sur 7 jours comparée à la même semaine un an plus tôt. Air et route : dernières statistiques "
+           "publiées (Eurostat, FRED), comparées à un an plus tôt ; elles paraissent avec plusieurs mois de retard. "
+           "Les cours des armateurs et des transporteurs express complètent ces chiffres en temps réel.")
+source = cat.set_index("id")["source"].to_dict()
+
+
+def spark(c, valeurs, couleur, cle):
+    c.plotly_chart(go.Figure(go.Scatter(y=valeurs, mode="lines", line=dict(width=1.5, color=couleur)))
+                   .update_layout(height=60, margin=dict(l=0, r=0, t=0, b=0),
+                                  xaxis=dict(visible=False), yaxis=dict(visible=False)),
+                   width="stretch", config={"displayModeBar": False}, key=cle)
+
+
+def serie(sid):
+    g = donnees[donnees["serie_id"] == sid].copy()
+    if g.empty:
+        return None
+    g["date"] = pd.to_datetime(g["date"], errors="coerce", format="mixed")
+    return g.dropna(subset=["date"]).sort_values("date").set_index("date")["valeur"].astype(float)
+
+
+def detroits():
+    ids = [i for i in cat["id"] if i.startswith("flux-mer-") and source.get(i) == "portwatch"]
+    tuiles = []
+    for sid in ids:
+        g = serie(sid)
+        if g is None or len(g) < 14:
+            continue
+        m = g.rolling(7).mean()
+        an = m[m.index <= m.index[-1] - pd.Timedelta(days=364)]
+        ref = an.iloc[-1] if len(an) and an.iloc[-1] > 0 else None
+        tuiles.append((sid, m, ref))
+    if not tuiles:
+        st.info("Les passages dans les détroits apparaîtront après le prochain passage « Series ».")
+        return
+    st.subheader("Mer : détroits et canaux")
+    for i in range(0, len(tuiles), 5):
+        cols = st.columns(5)
+        for c, (sid, m, ref) in zip(cols, tuiles[i:i + 5]):
+            v = None if ref is None else m.iloc[-1] / ref - 1
+            c.metric(noms.get(sid, sid).replace(" (navires par jour)", ""), f"{m.iloc[-1]:.0f} navires/j",
+                     delta=None if v is None else f"{v:+.0%} sur 1 an",
+                     help=f"Moyenne des 7 jours au {m.index[-1].date()}"
+                          + ("" if ref is None else f" ; un an plus tôt : {ref:.0f} navires par jour"))
+            spark(c, m.tail(365).values, BLEU if (v or 0) >= 0 else ROUGE, f"spark-{sid}")
+
+
+def periodiques(ids, titre):
+    tuiles = [(sid, serie(sid)) for sid in ids]
+    tuiles = [(sid, g) for sid, g in tuiles if g is not None and len(g) > 1]
+    if not tuiles:
+        return
+    st.subheader(titre)
+    cols = st.columns(max(3, len(tuiles)))
+    for c, (sid, g) in zip(cols, tuiles):
+        v = variation(g, 360)
+        c.metric(noms.get(sid, sid), f"{g.iloc[-1]:,.0f}".replace(",", " "),
+                 delta=None if v is None else f"{v:+.1%} sur 1 an",
+                 help=f"Dernière donnée publiée : {g.index[-1].date()}")
+        spark(c, g.tail(36).values, BLEU if (v or 0) >= 0 else ROUGE, f"spark-{sid}")
+
+
+detroits()
+bloc("", "Mer : fret et armateurs (cours en bourse)", par_ligne=4, format_valeur="{:,.1f}",
+     ids=[i for i in cat["id"] if i.startswith("flux-mer-") and source.get(i) == "yahoo"])
+periodiques([i for i in cat["id"] if i.startswith("flux-air-") and source.get(i) != "yahoo"]
+            + [i for i in cat["id"] if i.startswith(("flux-route-", "flux-us-"))], "Air et route : volumes transportés")
+bloc("", "Air : fret express (cours en bourse)", par_ligne=4, format_valeur="{:,.1f}",
+     ids=[i for i in cat["id"] if i.startswith("flux-air-") and source.get(i) == "yahoo"])

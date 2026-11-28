@@ -202,6 +202,20 @@ def lister_hf(prefixe: str) -> list:
 
 
 @st.cache_data(ttl=1800, show_spinner=False)
+def lire_texte_hf(chemin: str):
+    """Un fichier texte (Markdown) du jeu de donnees, ou None."""
+    jeton = _jeton_hf()
+    if not jeton:
+        f = RACINE / "donnees_locales" / chemin
+        return f.read_text(encoding="utf-8") if f.exists() else None
+    from huggingface_hub import hf_hub_download
+    try:
+        return Path(hf_hub_download(_depot_hf(jeton), chemin, repo_type="dataset", token=jeton)).read_text(encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        return None
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
 def lire_hf(chemin: str):
     """Un fichier parquet du jeu de donnees, ou None."""
     jeton = _jeton_hf()

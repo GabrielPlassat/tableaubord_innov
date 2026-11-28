@@ -60,3 +60,23 @@ entreprise-aramco,Saudi Aramco (Arabie saoudite),yahoo,2222.SR,GO,MIL,jour,monna
 entreprise-petrobras,Petrobras (Brésil),yahoo,PETR4.SA,LA,MIL,jour,monnaie locale,oui,
 entreprise-mtn,"MTN Group (télécoms, Afrique du Sud)",yahoo,MTN.JO,AF,INF,jour,monnaie locale,oui,
 entreprise-lvmh,LVMH (France),yahoo,MC.PA,EU,SOC,jour,monnaie locale,oui,
+flux-mer-suez,Canal de Suez (navires par jour),portwatch,Suez,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-bab-el-mandeb,Détroit de Bab el-Mandeb (navires par jour),portwatch,Bab el-Mandeb,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-ormuz,Détroit d'Ormuz (navires par jour),portwatch,Hormuz,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-bonne-esperance,Cap de Bonne-Espérance (navires par jour),portwatch,Good Hope,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-panama,Canal de Panama (navires par jour),portwatch,Panama,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-malacca,Détroit de Malacca (navires par jour),portwatch,Malacca,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-taiwan,Détroit de Taïwan (navires par jour),portwatch,Taiwan,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-bosphore,Bosphore (navires par jour),portwatch,Bosporus,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-gibraltar,Détroit de Gibraltar (navires par jour),portwatch,Gibraltar,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-pas-de-calais,Pas-de-Calais (navires par jour),portwatch,Dover,GLO,INF,jour,navires,oui,FMI PortWatch
+flux-mer-fret-vrac,Fret maritime de vrac sec (fonds BDRY),yahoo,BDRY,GLO,INF,jour,dollars,oui,indicateur indirect du Baltic Dry
+flux-mer-maersk,Maersk (armateur),yahoo,MAERSK-B.CO,EU,INF,jour,couronnes,oui,
+flux-mer-cosco,COSCO Shipping (armateur),yahoo,1919.HK,CN,INF,jour,dollars HK,oui,
+flux-mer-hapag,Hapag-Lloyd (armateur),yahoo,HLAG.DE,EU,INF,jour,euros,oui,
+flux-air-ue,Fret aérien de l'UE (tonnes par mois),eurostat,avia_gooc?freq=M&unit=T&tra_meas=FRM_LD_NLD&schedule=TOTAL&tra_cov=TOTAL&geo=EU27_2020,EU,INF,mois,tonnes,oui,Eurostat
+flux-air-dhl,DHL Group (fret aérien et express),yahoo,DHL.DE,EU,INF,jour,euros,oui,
+flux-air-fedex,FedEx (fret aérien et express),yahoo,FDX,US,INF,jour,dollars,oui,
+flux-route-ue,Fret routier de l'UE (millions de tonnes-km par trimestre),eurostat,road_go_tq_tott?freq=Q&unit=MIO_TKM&tra_type=TOTAL&tra_oper=TOTAL&geo=EU27_2020,EU,INF,trimestre,millions t-km,oui,Eurostat
+flux-route-us-camions,Tonnage des camions aux États-Unis (indice ATA),fred,TRUCKD11,US,INF,mois,indice,oui,FRED
+flux-us-fret-tous-modes,Indice du fret tous modes aux États-Unis,fred,TSIFRGHT,US,INF,mois,indice,oui,FRED
