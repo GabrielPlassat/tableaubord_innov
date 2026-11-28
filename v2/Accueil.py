@@ -1,7 +1,7 @@
 """Innovation Radar v2 : point d'entrée de l'application (menu et ordre des écrans)."""
 import streamlit as st
 
-st.set_page_config(page_title="Innovation Radar", page_icon="◈", layout="wide")
+st.set_page_config(page_title="Radar des tensions", page_icon="◈", layout="wide")
 
 pages = {
     "Lire": [

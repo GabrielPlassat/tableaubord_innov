@@ -26,7 +26,7 @@ def axe_html(code):
     a, b = AXES[code]
     return f"{code} · <span style='color:{ROUGE}'>{a}</span> ↔ <span style='color:{BLEU}'>{b}</span>"
 
-st.title("◈ Innovation Radar")
+st.title("◈ Radar des tensions")
 if st.button("Recharger les données"):
     lire_hf.clear()
     lire_texte_hf.clear()
