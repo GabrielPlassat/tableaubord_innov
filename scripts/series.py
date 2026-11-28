@@ -148,6 +148,10 @@ def eurostat(code, _pays):
     if trop:
         raise RuntimeError(f"dimensions a filtrer : {trop}")
     temps = {v: k for k, v in j["dimension"]["time"]["category"]["index"].items()}
+    for k, t in temps.items():                 # 2026-Q1 -> 2026-01 (debut du trimestre), pour les graphiques
+        if "-Q" in t:
+            a, q = t.split("-Q")
+            temps[k] = f"{a}-{3 * int(q) - 2:02d}"
     lignes = [(temps[int(i)], v) for i, v in j["value"].items() if v is not None]
     if not lignes:
         raise RuntimeError(f"aucune donnee ; dimensions : {tailles}")

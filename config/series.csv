@@ -74,10 +74,8 @@ flux-mer-fret-vrac,Fret maritime de vrac sec (fonds BDRY),yahoo,BDRY,GLO,INF,jou
 flux-mer-maersk,Maersk (armateur),yahoo,MAERSK-B.CO,EU,INF,jour,couronnes,oui,
 flux-mer-cosco,COSCO Shipping (armateur),yahoo,1919.HK,CN,INF,jour,dollars HK,oui,
 flux-mer-hapag,Hapag-Lloyd (armateur),yahoo,HLAG.DE,EU,INF,jour,euros,oui,
-flux-air-ue,Fret aérien de l'UE (tonnes par trimestre),eurostat,avia_gooc?freq=Q&unit=T&tra_meas=FRM_LD_NLD&schedule=TOT&tra_cov=TOTAL&geo=EU27_2020,EU,INF,trimestre,tonnes,oui,Eurostat
-flux-air-de,Fret aérien de l'Allemagne (tonnes par mois),eurostat,avia_gooc?freq=M&unit=T&tra_meas=FRM_LD_NLD&schedule=TOT&tra_cov=TOTAL&geo=DE,EU,INF,mois,tonnes,oui,Eurostat
-flux-air-fr,Fret aérien de la France (tonnes par mois),eurostat,avia_gooc?freq=M&unit=T&tra_meas=FRM_LD_NLD&tra_cov=TOTAL&schedule=TOT&geo=FR,EU,INF,mois,tonnes,oui,Eurostat
-flux-air-nl,Fret aérien des Pays-Bas (tonnes par mois),eurostat,avia_gooc?freq=M&unit=T&tra_meas=FRM_LD_NLD&geo=NL&tra_cov=TOTAL,EU,INF,mois,tonnes,oui,Eurostat
+flux-air-ue,Fret aérien de l'UE (tonnes par mois),eurostat,avia_gooc?freq=M&unit=T&tra_meas=FRM_LD_NLD&schedule=TOTAL&tra_cov=TOTAL&geo=EU27_2020,EU,INF,mois,tonnes,oui,Eurostat
+flux-air-ue-trimestre,Fret aérien de l'UE (tonnes par trimestre),eurostat,avia_gooc?freq=Q&unit=T&tra_meas=FRM_LD_NLD&schedule=TOTAL&tra_cov=TOTAL&geo=EU27_2020,EU,INF,trimestre,tonnes,oui,Eurostat
 flux-air-dhl,DHL Group (fret aérien et express),yahoo,DHL.DE,EU,INF,jour,euros,oui,
 flux-air-fedex,FedEx (fret aérien et express),yahoo,FDX,US,INF,jour,dollars,oui,
 flux-route-ue,Fret routier de l'UE (millions de tonnes-km par trimestre),eurostat,road_go_tq_tott?freq=Q&unit=MIO_TKM&tra_type=TOTAL&tra_oper=TOTAL&geo=EU27_2020,EU,INF,trimestre,millions t-km,oui,Eurostat
