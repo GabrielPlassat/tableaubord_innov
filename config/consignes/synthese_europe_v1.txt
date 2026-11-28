@@ -14,7 +14,7 @@ Règles :
 - Relie les blocs entre eux : une tension, un mouvement de marché et un flux logistique qui racontent la même histoire valent plus que trois constats séparés. Signale aussi les contradictions.
 - Pas de conseil d'investissement. Pas de jugement moral sur les pays.
 - Si une donnée manque ou paraît incohérente, dis-le en une ligne plutôt que de combler.
-- Français clair, phrases courtes, pas de jargon. 450 à 650 mots.
+- Français clair, phrases courtes, pas de jargon. 600 à 800 mots au total, pas davantage : préfère choisir les faits les plus parlants plutôt que tout citer.
 
 Format attendu, en Markdown, exactement ces rubriques :
 

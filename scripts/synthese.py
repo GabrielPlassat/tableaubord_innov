@@ -142,9 +142,11 @@ def main():
     message = f"TENSIONS\n{tensions}\n\n" + "\n\n".join(f"{k}\n{v}" for k, v in series.items())
     consigne = (C.CONFIG / "consignes" / f"{CONSIGNE}.txt").read_text(encoding="utf-8")
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-    r = client.messages.create(model=modele, max_tokens=3000, system=consigne,
+    r = client.messages.create(model=modele, max_tokens=8000, system=consigne,
                                messages=[{"role": "user", "content": message}])
     texte = "".join(b.text for b in r.content if b.type == "text").strip()
+    if r.stop_reason == "max_tokens":
+        texte += "\n\n*(Synthèse coupée : longueur maximale atteinte.)*"
     u = r.usage
     cout = noter_cout("synthese_europe", modele, {"entree": u.input_tokens, "sortie": u.output_tokens,
                                                   "cache_lu": getattr(u, "cache_read_input_tokens", 0) or 0,
