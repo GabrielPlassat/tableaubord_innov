@@ -9,7 +9,7 @@ import pandas as pd  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
 
-from commun import AXES, NOMS_AIRES, ORDRE_AIRES, charger_series, lire_hf, lister_hf  # noqa: E402
+from commun import AXES, NOMS_AIRES, ORDRE_AIRES, charger_fiches, charger_series, lire_hf, lister_hf  # noqa: E402
 
 SCORE = {"A": -1.0, "B": 1.0, "LES_DEUX": 0.0, "DEPASSEMENT": 0.0}
 
@@ -51,9 +51,20 @@ else:
     date_p = fichiers[-2].split("_")[-1].removesuffix(".parquet") if et_p is not None else None
     ax_t = axes_de(et_t)
     ax_p = axes_de(et_p) if et_p is not None else pd.DataFrame(columns=ax_t.columns)
-    st.caption(f"Lecture des agents du {date_t} sur {len(et_t)} sujets de la semaine"
-               + (f", comparée à celle du {date_p}." if date_p else ". La tendance apparaîtra à la lecture suivante.")
-               + " Une tension est d'autant plus présente que de nombreux sujets la mettent en jeu.")
+    ids = {i for v in et_t.get("ids", pd.Series(dtype=str)).fillna("") for i in str(v).split(";") if i}
+    pays = set()
+    d = pd.Timestamp(date_t)
+    for mois in sorted({f"{d:%Y-%m}", f"{d - pd.Timedelta(days=15):%Y-%m}"}):
+        fi, _ = charger_fiches(mois)
+        if fi is not None and "pays" in fi.columns:
+            for v in fi.loc[fi["id"].isin(ids), "pays"].fillna(""):
+                pays.update(x.strip() for x in str(v).split(";") if x.strip())
+    base = f"{len(ids):,} articles".replace(",", " ") if ids else "leurs articles"
+    if pays:
+        base += f" dans {len(pays)} pays"
+    st.caption(f"Lecture des agents du {date_t} sur {len(et_t)} sujets de la semaine à partir de {base}"
+               + (f", comparée à celle du {date_p}." if date_p else ".")
+               + " L'analyse de plusieurs tensions est présentée ci-dessous.")
 
     # 1. Intensité et tendance par axe
     n_t = ax_t.groupby("axe")["sujet"].nunique()
