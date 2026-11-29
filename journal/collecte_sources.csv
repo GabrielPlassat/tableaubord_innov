@@ -13,7 +13,7 @@ aie-actualites,,2026-11-14,HTTP 403,0,ECHEC
 rte-eco2mix-actualites,,2026-11-14,Aucun article lisible,0,ECHEC
 connaissance-des-energies,2026-11-29,,,4,OK
 actu-environnement,,2026-11-14,HTTP 404,0,ECHEC
-revolution-energetique,2026-11-29,,,16,OK
+revolution-energetique,2026-11-29,,,15,OK
 pv-magazine-france,2026-11-29,,,10,OK
 european-energy-review,,2026-11-14,SSLError,0,ECHEC
 carbon-brief,2026-11-29,,,5,OK
@@ -23,21 +23,21 @@ investing-com-petrole-commodites,2026-11-29,,,10,OK
 energytrend-prix-solaire,,2026-11-14,HTTP 404,0,ECHEC
 bloombergnef-batteries-energie,2026-11-29,,,1,OK
 fxstreet-devises-crypto,,2026-11-14,HTTP 403,0,ECHEC
-cointelegraph-bitcoin-crypto,2026-11-29,,,24,OK
+cointelegraph-bitcoin-crypto,2026-11-29,,,23,OK
 xinhua-economie-yuan-chine,,2026-11-14,ConnectionError,0,ECHEC
 epoch-ai-performances-llm,,2026-11-14,HTTP 404,0,ECHEC
 github-trending-tous-langages,2026-11-29,,,16,OK
 github-trending-python,2026-11-29,,,24,OK
 github-trending-javascript,2026-11-29,,,11,OK
 changelog-nightly,,2026-11-14,HTTP 404,0,ECHEC
-hugging-face-daily-papers,2026-11-29,,,50,OK
+hugging-face-daily-papers,2026-11-29,,,49,OK
 hugging-face-blog-officiel,2026-11-29,,,8,OK
 hf-leaderboard-chatbot-arena,,2026-11-14,HTTP 401,0,ECHEC
 benedict-evans,2026-11-29,,,0,OK
 stephane-schultz-15marches,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 azeem-azhar,2026-11-29,,,3,OK
 jack-clark,2026-11-29,,,1,OK
-kate-raworth,2026-11-28,2026-11-29,Aucun article lisible,0,ECHEC
+kate-raworth,2026-11-29,,,0,OK
 tariq-krim,2026-11-29,,,2,OK
 philippe-meda,2026-11-29,,,1,OK
 bernard-marr,2026-11-29,,,0,OK
@@ -89,7 +89,7 @@ commission-eu-dae-numerique-ia,2026-11-29,,,30,OK
 commission-eu-dg-ener-energie,2026-11-29,,,4,OK
 commission-eu-dg-move-transport,,2026-11-14,HTTP 404,0,ECHEC
 commission-eu-dg-connect,,2026-11-14,HTTP 404,0,ECHEC
-jrc-science-hub-actualites,,2026-11-14,HTTP 404,0,SIGNALEE
+jrc-science-hub-actualites,,2026-11-14,HTTP 429,0,SIGNALEE
 parlement-eu-think-tank-etudes,,2026-11-14,HTTP 403,0,ECHEC
 conseil-ue-rss-actualites,,2026-11-14,HTTP 403,0,ECHEC
 enisa-cybersecurite-eu,,2026-11-14,HTTP 404,0,ECHEC
@@ -108,14 +108,14 @@ amar-ujala,2026-11-29,,,11,OK
 dawn,2026-11-29,,,29,OK
 the-daily-star-bangladesh,2026-11-29,,,0,OK
 mongabay-indonesia,2026-11-29,,,20,OK
-cnn-indonesia,2026-11-29,,,100,OK
+cnn-indonesia,2026-11-29,,,10,OK
 vnexpress,2026-11-29,,,56,OK
 rappler,2026-11-29,,,10,OK
 cna-channel-newsasia,2026-11-29,,,20,OK
 allafrica-derniers-titres,2026-11-29,,,32,OK
 premium-times,2026-11-29,,,15,OK
 techcabal,2026-11-29,,,10,OK
-daily-maverick,2026-11-29,,,51,OK
+daily-maverick,2026-11-29,,,50,OK
 the-conversation-africa,2026-11-29,,,16,OK
 jeune-afrique,2026-11-29,,,30,OK
 addis-standard,,2026-11-14,HTTP 403,0,ECHEC
@@ -125,15 +125,15 @@ folha-de-s-paulo,2026-11-29,,,100,OK
 ciper-chile,2026-11-29,,,16,OK
 el-desconcierto,,2026-11-14,HTTP 404,0,ECHEC
 animal-politico,,2026-11-14,HTTP 504,0,SIGNALEE
-attaqa,2026-11-29,,,9,OK
+attaqa,2026-11-29,,,10,OK
 al-jazeera-english,2026-11-29,,,25,OK
-the-national-eau,2026-11-29,,,90,OK
+the-national-eau,2026-11-29,,,80,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
-mada-masr,2026-11-29,,,0,OK
-tass,2026-11-29,,,72,OK
+mada-masr,2026-11-29,,,1,OK
+tass,2026-11-29,,,68,OK
 kommersant,2026-11-29,,,100,OK
 meduza,2026-11-29,,,30,OK
-global-voices,2026-11-29,,,7,OK
-global-voices-en-francais,2026-11-29,,,4,OK
-dialogue-earth,2026-11-29,,,5,OK
+global-voices,2026-11-29,,,8,OK
+global-voices-en-francais,2026-11-29,,,3,OK
+dialogue-earth,2026-11-29,,,6,OK
 dialogue-earth-en-espagnol,2026-11-29,,,2,OK
