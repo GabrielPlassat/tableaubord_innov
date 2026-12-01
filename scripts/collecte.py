@@ -559,6 +559,38 @@ def maj_suivi_sources(resultats: dict[str, tuple[int, str]], sources: pd.DataFra
     return desactivees
 
 
+AJOUTS_FAITS = JOURNAL / "ajouts_manuels_faits.txt"
+
+
+def lire_ajouts_manuels() -> list[dict]:
+    """Articles proposes a la main (recherches, liens de Gabriel), jamais encore collectes."""
+    f = CONFIG / "ajouts_manuels.csv"
+    if not f.exists():
+        return []
+    faits = set(AJOUTS_FAITS.read_text().split()) if AJOUTS_FAITS.exists() else set()
+    d = pd.read_csv(f, dtype=str).fillna("")
+    nouveaux = []
+    for r in d.to_dict("records"):
+        if not r["url"].startswith("http") or r["url"] in faits:
+            continue
+        nouveaux.append({
+            "url": r["url"], "titre_original": r["titre"][:500], "date_publication": "",
+            "langue": r.get("langue") or "en", "source_id": "ajout-manuel",
+            "source_nom": f"{r.get('source_nom') or 'Ajout manuel'} (ajout manuel)",
+            "type_source": "MANUEL", "aire_source": r.get("aire_source") or "GLO",
+            "ancrage": "LOCAL", "lien_pouvoir": "INCONNU", "_texte": "",
+        })
+    return nouveaux
+
+
+def noter_ajouts_faits(ajouts: list[dict]):
+    """Apres l'ecriture du stock seulement : ces adresses ne seront plus reprises."""
+    if ajouts:
+        JOURNAL.mkdir(exist_ok=True)
+        with open(AJOUTS_FAITS, "a") as fh:
+            fh.write("\n".join(a["url"] for a in ajouts) + "\n")
+
+
 def ecrire_journal(ligne: dict):
     chemin = JOURNAL / "executions.csv"
     df = pd.DataFrame([ligne])
@@ -589,6 +621,10 @@ def main():
         bruts += arts
         resultats[sid] = (len(arts), err)
     en_erreur = sorted(s for s, (_, e) in resultats.items() if e)
+
+    # 1 bis. Ajouts manuels (config/ajouts_manuels.csv) : chaque adresse est ajoutee une seule fois
+    manuels = lire_ajouts_manuels()
+    bruts = manuels + bruts
 
     # 2. GDELT pour les aires faibles
     gd, n_req, err_gd = lire_gdelt(lire_yaml("gdelt.yaml"))
@@ -655,6 +691,7 @@ def main():
                 sorties[m] = part
     if len(ajout) or modifie_prec:
         stock.ecrire(sorties, f"Collecte du {MAINTENANT:%Y-%m-%d %H:%M} : {len(ajout)} fiches")
+        noter_ajouts_faits(manuels)
 
     # 7. Bilan du stock du mois (lisible sans acces a Hugging Face)
     stock_mois = sorties.get(mois, existant[existant["_mois"] == mois])
