@@ -162,13 +162,18 @@ def portwatch(code, _pays):
     """FMI PortWatch : passages quotidiens de navires dans un detroit ou canal (code = nom ou partie du nom)."""
     url = ("https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/"
            "Daily_Chokepoints_Data/FeatureServer/0/query")
-    lignes, debut = [], 0
+    lignes, debut, essai = [], 0, 0
     while True:
         r = get(url, essais=2, timeout=90, params={"where": f"portname LIKE '%{code}%' AND year >= {datetime.now(timezone.utc).year - 1}", "outFields": "date,year,month,day,n_total",
                              "orderByFields": "year,month,day", "resultOffset": debut, "resultRecordCount": 2000, "f": "json"})
         j = r.json()
+        if "error" in j and essai < 3:            # le service renvoie parfois une erreur passagere
+            essai += 1
+            time.sleep(15 * essai)
+            continue
         if "error" in j:
             raise RuntimeError(str(j["error"])[:150])
+        essai = 0
         f = [x["attributes"] for x in j.get("features", [])]
         lignes += f
         if not f or not j.get("exceededTransferLimit"):
