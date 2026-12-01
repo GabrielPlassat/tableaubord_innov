@@ -164,7 +164,7 @@ def portwatch(code, _pays):
            "Daily_Chokepoints_Data/FeatureServer/0/query")
     lignes, debut = [], 0
     while True:
-        r = get(url, params={"where": f"portname LIKE '%{code}%' AND year >= 2023", "outFields": "date,year,month,day,n_total",
+        r = get(url, essais=2, timeout=90, params={"where": f"portname LIKE '%{code}%' AND year >= {datetime.now(timezone.utc).year - 1}", "outFields": "date,year,month,day,n_total",
                              "orderByFields": "year,month,day", "resultOffset": debut, "resultRecordCount": 2000, "f": "json"})
         j = r.json()
         if "error" in j:
@@ -231,7 +231,7 @@ def main():
     series = series[series["actif"] == "oui"]
     pays = list(yaml.safe_load(open(CONFIG / "series_pays.yaml", encoding="utf-8"))["pays"])
     tout, etat = [], []
-    limite = time.time() + 12 * 60            # le tout doit tenir en 12 minutes
+    limite = time.time() + 22 * 60            # le tout doit tenir en 22 minutes
     for s in series.to_dict("records"):
         debut = time.time()
         print(s["id"], "...", flush=True)
