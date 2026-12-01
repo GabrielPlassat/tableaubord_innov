@@ -1,81 +1,81 @@
 id,date_controle,statut,points,derniere_date,derniere_valeur,message,duree_s
-bourse-us-sp500,2026-12-01,OK,2995,2026-11-30,7344.72998046875,,0.8
+bourse-us-sp500,2026-12-01,OK,2995,2026-11-30,7344.72998046875,,1.0
 bourse-us-nasdaq,2026-12-01,OK,2995,2026-11-30,27065.4296875,,0.2
-bourse-eu-dax,2026-12-01,OK,3025,2026-12-01,25513.9296875,,0.2
-bourse-eu-cac,2026-12-01,OK,3050,2026-12-01,8175.5400390625,,0.2
+bourse-eu-dax,2026-12-01,OK,3025,2026-12-01,25481.859375,,0.2
+bourse-eu-cac,2026-12-01,OK,3050,2026-12-01,8179.580078125,,0.2
 bourse-cn-shanghai,2026-12-01,OK,2892,2026-12-01,3653.222412109375,,0.2
 bourse-cn-hangseng,2026-12-01,OK,2932,2026-12-01,22800.890625,,0.2
 bourse-jk-nikkei,2026-12-01,OK,2909,2026-12-01,60355.8515625,,0.2
 bourse-jk-kospi,2026-12-01,OK,2920,2026-12-01,5284.580078125,,0.2
 bourse-jk-taiex,2026-12-01,OK,2893,2026-12-01,41540.0390625,,0.2
-bourse-in-sensex,2026-12-01,OK,2931,2026-12-01,83818.9296875,,0.2
+bourse-in-sensex,2026-12-01,OK,2931,2026-12-01,84483.078125,,0.2
 bourse-ase-jakarta,2026-12-01,OK,2881,2026-12-01,5476.17919921875,,0.2
-bourse-la-bovespa,2026-12-01,OK,2956,2026-11-30,178348.0,,0.2
+bourse-la-bovespa,2026-12-01,OK,2957,2026-12-01,177389.0625,,0.2
 bourse-la-mexique,2026-12-01,OK,2995,2026-11-30,71948.0,,0.2
-bourse-mo-istanbul,2026-12-01,OK,2981,2026-12-01,11071.3603515625,,0.2
-bourse-af-jse,2026-12-01,OK,2964,2026-12-01,101431.1015625,,0.2
-bourse-go-tadawul,2026-12-01,OK,1,2026-12-01,10146.6796875,,0.1
-bourse-mo-egx30,2026-12-01,OK,1,2026-12-01,51687.80078125,,0.1
-matiere-or,2026-12-01,OK,2996,2026-12-01,3673.699951171875,,0.2
-matiere-petrole-brent,2026-12-01,OK,2997,2026-12-01,89.22000122070312,,0.2
-matiere-cuivre,2026-12-01,OK,2996,2026-12-01,5.597499847412109,,0.2
-change-usd-eur,2026-12-01,OK,3050,2026-11-30,1.0894,,1.1
-change-cny-eur,2026-12-01,OK,3050,2026-11-30,7.2472,,1.0
-change-jpy-eur,2026-12-01,OK,3050,2026-11-30,173.91,,1.8
-change-inr-eur,2026-12-01,OK,3050,2026-11-30,100.5595,,1.4
-change-brl-eur,2026-12-01,OK,3050,2026-11-30,6.0563,,3.7
-change-zar-eur,2026-12-01,OK,3050,2026-11-30,19.0111,,4.4
-change-try-eur,2026-12-01,OK,3050,2026-11-30,55.3554,,3.3
-change-idr-eur,2026-12-01,OK,3050,2026-11-30,20038.75,,5.4
-reserves-usd,2026-12-01,OK,110,2026-Q2,56.704761505127,,0.5
-reserves-eur,2026-12-01,OK,110,2026-Q2,20.6017665863037,,0.3
-reserves-cny,2026-12-01,OK,39,2026-Q2,2.113844871521,,0.3
-pib-ppa,2026-12-01,OK,307,2025,3413265579050.57,,54.0
-population,2026-12-01,OK,308,2025,131946900,,40.5
-fecondite,2026-12-01,OK,280,2024,1.892,,74.4
-urbanisation,2026-12-01,OK,308,2025,80.0408930629723,,21.4
-transferts-migrants,2026-12-01,OK,274,2025,65086796940.0,,98.3
-transferts-migrants-pib,2026-12-01,ERREUR,0,,,"ReadTimeout : HTTPSConnectionPool(host='api.worldbank.org', port=443): Read timed out. (read timeout=30)",110.3
-internet,2026-12-01,OK,271,2025,89.77024003,,43.5
-electricite-acces,2026-12-01,ERREUR,0,,,"ReadTimeout : HTTPSConnectionPool(host='api.worldbank.org', port=443): Read timed out. (read timeout=30)",106.6
-electricite-renouvelable,2026-12-01,OK,294,2025,33.760456,,0.6
-co2-par-habitant,2026-12-01,OK,297,2025,4.737237,,0.1
-fr-inflation,2026-12-01,OK,132,2025-12,0.8,,0.7
+bourse-mo-istanbul,2026-12-01,OK,2981,2026-12-01,11130.4501953125,,0.2
+bourse-af-jse,2026-12-01,OK,2964,2026-12-01,101504.25,,0.2
+bourse-go-tadawul,2026-12-01,OK,1,2026-12-01,10156.419921875,,0.1
+bourse-mo-egx30,2026-12-01,OK,1,2026-12-01,51439.5,,0.1
+matiere-or,2026-12-01,OK,2996,2026-12-01,3662.300048828125,,0.2
+matiere-petrole-brent,2026-12-01,OK,2997,2026-12-01,91.30999755859375,,0.2
+matiere-cuivre,2026-12-01,OK,2996,2026-12-01,5.606500148773193,,0.2
+change-usd-eur,2026-12-01,OK,3050,2026-11-30,1.0894,,1.2
+change-cny-eur,2026-12-01,OK,3050,2026-11-30,7.2472,,0.8
+change-jpy-eur,2026-12-01,OK,3050,2026-11-30,173.91,,0.8
+change-inr-eur,2026-12-01,OK,3050,2026-11-30,100.5595,,0.8
+change-brl-eur,2026-12-01,OK,3050,2026-11-30,6.0563,,0.8
+change-zar-eur,2026-12-01,OK,3050,2026-11-30,19.0111,,0.8
+change-try-eur,2026-12-01,OK,3050,2026-11-30,55.3554,,0.8
+change-idr-eur,2026-12-01,OK,3050,2026-11-30,20038.75,,0.8
+reserves-usd,2026-12-01,OK,110,2026-Q2,56.704761505127,,0.7
+reserves-eur,2026-12-01,OK,110,2026-Q2,20.6017665863037,,0.7
+reserves-cny,2026-12-01,OK,39,2026-Q2,2.113844871521,,0.5
+pib-ppa,2026-12-01,OK,307,2025,3413265579050.57,,1.2
+population,2026-12-01,OK,308,2025,131946900,,0.9
+fecondite,2026-12-01,OK,280,2024,1.892,,1.2
+urbanisation,2026-12-01,OK,308,2025,80.0408930629723,,1.0
+transferts-migrants,2026-12-01,OK,274,2025,65086796940.0,,1.3
+transferts-migrants-pib,2026-12-01,OK,274,2025,3.55152940400712,,1.6
+internet,2026-12-01,OK,271,2025,89.77024003,,1.0
+electricite-acces,2026-12-01,OK,280,2024,99.8,,1.2
+electricite-renouvelable,2026-12-01,OK,294,2025,33.760456,,1.4
+co2-par-habitant,2026-12-01,OK,297,2025,4.737237,,0.5
+fr-inflation,2026-12-01,OK,132,2025-12,0.8,,1.1
 entreprise-nvidia,2026-12-01,OK,2995,2026-11-30,152.5500030517578,,0.2
 entreprise-tsmc,2026-12-01,OK,2897,2026-12-01,2280.0,,0.2
 entreprise-samsung,2026-12-01,OK,2920,2026-12-01,193200.0,,0.2
-entreprise-asml,2026-12-01,OK,3050,2026-12-01,1212.199951171875,,0.2
-entreprise-apple,2026-12-01,OK,2995,2026-11-30,354.0,,0.3
+entreprise-asml,2026-12-01,OK,3050,2026-12-01,1215.0,,0.2
+entreprise-apple,2026-12-01,OK,2995,2026-11-30,354.0,,0.2
 entreprise-microsoft,2026-12-01,OK,2995,2026-11-30,487.20001220703125,,0.2
-entreprise-alphabet,2026-12-01,OK,2995,2026-11-30,295.1600036621094,,0.2
+entreprise-alphabet,2026-12-01,OK,2995,2026-11-30,295.1600036621094,,0.3
 entreprise-tesla,2026-12-01,OK,2995,2026-11-30,413.7300109863281,,0.2
 entreprise-tencent,2026-12-01,OK,2935,2026-12-01,350.0,,0.2
 entreprise-alibaba,2026-12-01,OK,1726,2026-12-01,87.3499984741211,,0.2
 entreprise-byd,2026-12-01,OK,2935,2026-12-01,59.900001525878906,,0.2
 entreprise-catl,2026-12-01,OK,2055,2026-12-01,220.0,,0.2
-entreprise-toyota,2026-12-01,OK,2930,2026-12-01,3443.0,,0.2
+entreprise-toyota,2026-12-01,OK,2930,2026-12-01,3443.0,,0.3
 entreprise-reliance,2026-12-01,OK,2941,2026-12-01,1369.0999755859375,,0.2
-entreprise-aramco,2026-12-01,OK,1740,2026-12-01,26.920000076293945,,0.2
-entreprise-petrobras,2026-12-01,OK,2964,2026-11-30,41.83000183105469,,0.2
-entreprise-mtn,2026-12-01,OK,3007,2026-12-01,22629.0,,0.2
-entreprise-lvmh,2026-12-01,OK,3051,2026-12-01,390.1499938964844,,0.2
-flux-mer-suez,2026-12-01,ERREUR,0,,,HTTPError : 504 Server Error: Gateway Timeout for url: https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname+LIKE+%27%25Suez%25,237.3
-flux-mer-bab-el-mandeb,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-ormuz,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-bonne-esperance,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-panama,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-malacca,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-taiwan,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-bosphore,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-gibraltar,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-pas-de-calais,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-fret-vrac,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-maersk,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-cosco,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-mer-hapag,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-air-ue,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-air-dhl,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-air-fedex,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-route-ue,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-route-us-camions,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
-flux-us-fret-tous-modes,2026-12-01,ERREUR,0,,,"RuntimeError : temps total depasse, serie reportee au prochain passage",0.0
+entreprise-aramco,2026-12-01,OK,1740,2026-12-01,26.979999542236328,,0.2
+entreprise-petrobras,2026-12-01,OK,2965,2026-12-01,42.11000061035156,,0.2
+entreprise-mtn,2026-12-01,OK,3007,2026-12-01,22976.0,,0.2
+entreprise-lvmh,2026-12-01,OK,3051,2026-12-01,394.04998779296875,,0.2
+flux-mer-suez,2026-12-01,OK,698,2026-11-29,41,,12.8
+flux-mer-bab-el-mandeb,2026-12-01,OK,698,2026-11-29,23,,15.7
+flux-mer-ormuz,2026-12-01,ERREUR,0,,,"RuntimeError : {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}",1.5
+flux-mer-bonne-esperance,2026-12-01,ERREUR,0,,,"RuntimeError : {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}",1.0
+flux-mer-panama,2026-12-01,ERREUR,0,,,"RuntimeError : {'code': 400, 'message': 'Object reference not set to an instance of an object.', 'details': []}",2.8
+flux-mer-malacca,2026-12-01,ERREUR,0,,,"RuntimeError : {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}",0.9
+flux-mer-taiwan,2026-12-01,ERREUR,0,,,"RuntimeError : {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}",1.6
+flux-mer-bosphore,2026-12-01,OK,698,2026-11-29,1,,16.3
+flux-mer-gibraltar,2026-12-01,ERREUR,0,,,"RuntimeError : {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}",1.3
+flux-mer-pas-de-calais,2026-12-01,ERREUR,0,,,"RuntimeError : {'code': 400, 'message': 'Invalid URL', 'details': ['Invalid URL']}",0.9
+flux-mer-fret-vrac,2026-12-01,OK,2185,2026-11-30,13.010000228881836,,0.2
+flux-mer-maersk,2026-12-01,OK,2980,2026-12-01,20370.0,,0.2
+flux-mer-cosco,2026-12-01,OK,2935,2026-12-01,17.43000030517578,,0.2
+flux-mer-hapag,2026-12-01,OK,2814,2026-12-01,127.0,,0.2
+flux-air-ue,2026-12-01,OK,136,2026-04,1255279.2,,0.6
+flux-air-dhl,2026-12-01,OK,3030,2026-12-01,59.459999084472656,,0.2
+flux-air-fedex,2026-12-01,OK,2995,2026-11-30,316.0400085449219,,0.2
+flux-route-ue,2026-12-01,OK,45,2026-01,467690,,0.5
+flux-route-us-camions,2026-12-01,OK,140,2026-08-01,112.8,,0.3
+flux-us-fret-tous-modes,2026-12-01,OK,140,2026-08-01,134.4,,0.3
