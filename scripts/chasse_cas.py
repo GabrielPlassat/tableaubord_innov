@@ -74,13 +74,18 @@ def main():
         return
     consigne = (C.CONFIG / "consignes" / f"{CONSIGNE}.txt").read_text(encoding="utf-8")
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-    r = client.messages.create(model=modele, max_tokens=8000, system=consigne,
+    r = client.messages.create(model=modele, max_tokens=16000, system=consigne,
                                messages=[{"role": "user", "content": message(x)}])
     texte = "".join(b.text for b in r.content if b.type == "text")
     u = r.usage
     cout = noter_cout("chasse_cas", modele, {"entree": u.input_tokens, "sortie": u.output_tokens,
                                              "cache_lu": 0, "cache_ecrit": 0}, batch=False, ref=r.id)
-    rep = extraire_json(texte) or {}
+    rep = extraire_json(texte)
+    print("arret :", r.stop_reason, "· mots-jetons en sortie :", u.output_tokens)
+    if rep is None:
+        print("REPONSE ILLISIBLE, debut :", texte[:800], "\n...\nfin :", texte[-400:])
+        bilan["erreurs"] = f"reponse illisible ({r.stop_reason})"
+        rep = {}
     connus = set(x["id"])
     urls = x.set_index("id")["url"].to_dict()
     lignes = []
