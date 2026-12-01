@@ -187,11 +187,29 @@ def lire_un_fichier_gkg(nom: str, conf: dict, pays_zone: dict) -> tuple[list[dic
     forts = tuple(conf.get("themes_forts", []))
     exclus = [m.lower() for m in conf.get("exclure_si_url_contient", [])]
     cibles = set(conf.get("aires_cibles", []))
+    veille = conf.get("_veille", [])
     sortie = []
     for ligne in brut.split("\n"):
         c = ligne.split("\t")
         if len(c) < 27 or c[2] != "1":          # 1 = article web
             continue
+        # Veille par nom (config/veille_noms.csv) : un acteur suivi est garde quels que soient l'aire et les themes
+        if veille:
+            botte = (c[26][:600] + " " + c[11] + " " + c[13] + " " + c[4]).lower()
+            suivi = next((t for t in veille if t in botte), None)
+            if suivi:
+                titre = re.search(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", c[26], re.S)
+                if titre and not any(m in c[4].lower() for m in exclus):
+                    m = re.search(r"srclc:(\w{3})", c[25])
+                    langue = LANGUES_ISO3.get(m.group(1), m.group(1)[:2]) if m else "en"
+                    sortie.append({
+                        "url": c[4], "titre_original": sans_html(titre.group(1))[:500],
+                        "date_publication": f"{c[1][:4]}-{c[1][4:6]}-{c[1][6:8]}T{c[1][8:10]}:{c[1][10:12]}:00+00:00",
+                        "langue": langue, "source_id": f"gdelt-{c[3]}", "source_nom": f"{c[3]} (via GDELT, veille : {suivi})",
+                        "type_source": "GDELT", "aire_source": aire_du_domaine(c[3], langue, conf, pays_zone) or "GLO",
+                        "ancrage": "LOCAL", "lien_pouvoir": "INCONNU", "_texte": "", "_score": 99, "_fort": True,
+                        "_veille": True})
+                    continue
         themes = [t for t in c[7].split(";") if t]
         utiles = [t for t in themes if t.startswith(themes_ok)]
         if len(utiles) < conf.get("themes_min", 2):
@@ -231,6 +249,9 @@ def lire_gdelt(conf: dict) -> tuple[list[dict], int, list[str]]:
         return [], 0, []
     zones = pd.read_csv(CONFIG / "zones_pays.csv", dtype=str, keep_default_na=False)
     pays_zone = dict(zip(zones["pays"], zones["zone"]))
+    if (CONFIG / "veille_noms.csv").exists():
+        conf = {**conf, "_veille": [t.strip().lower() for t in
+                                    pd.read_csv(CONFIG / "veille_noms.csv", dtype=str)["terme"].dropna() if t.strip()]}
     dernier = ETAT_GDELT.read_text().strip() if ETAT_GDELT.exists() else ""
     stamps = horodatages(dernier, conf.get("fichiers_max", 28))
     if not stamps:
@@ -250,7 +271,8 @@ def lire_gdelt(conf: dict) -> tuple[list[dict], int, list[str]]:
     # "libre", tiree au hasard, pour garder les evolutions de societe et les projets locaux.
     import random
     part_libre = conf.get("part_libre", 0.25)
-    gardes = []
+    gardes = [a for a in uniques if a.get("_veille")]          # la veille par nom passe avant tout
+    uniques = [a for a in uniques if not a.get("_veille")]
     for aire in {a["aire_source"] for a in uniques}:
         maxi = (conf.get("max_par_aire_specifique") or {}).get(aire, conf.get("max_par_aire", 40))
         dans_aire = [a for a in uniques if a["aire_source"] == aire]
@@ -262,6 +284,7 @@ def lire_gdelt(conf: dict) -> tuple[list[dict], int, list[str]]:
         gardes += choix
     for a in gardes:
         del a["_score"], a["_fort"]
+        a.pop("_veille", None)
     if len(erreurs) < len(noms):
         ETAT_GDELT.write_text(stamps[-1])
     return gardes, len(noms), erreurs[:5]
