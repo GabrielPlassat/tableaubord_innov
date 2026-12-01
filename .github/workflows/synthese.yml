@@ -1,4 +1,4 @@
-# Synthese hebdomadaire « vue d'Europe » : tensions de la semaine + marches + flux logistiques, redigee par Opus.
+# Chaque lundi apres les Agents : chasse aux cas exemplaires, puis synthese « vue d'Europe » (tensions + cas + marches + flux), par Opus.
 # Se lance seule apres le passage des Agents du lundi. Lancement manuel : Actions > "Synthese" > Run workflow.
 # Secrets : HF_TOKEN, ANTHROPIC_API_KEY. Cout : quelques centimes par semaine (journal/couts.csv).
 name: Synthese
@@ -12,7 +12,9 @@ on:
     branches-ignore: [main]  # essai sur une branche quand le script ou la consigne change
     paths:
       - scripts/synthese.py
+      - scripts/chasse_cas.py
       - config/consignes/synthese_*.txt
+      - config/consignes/cas_*.txt
 
 permissions:
   contents: write
@@ -33,6 +35,12 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/requirements-collecte.txt
       - run: pip install -r scripts/requirements-collecte.txt
+      - name: Chercher les cas exemplaires
+        continue-on-error: true    # sans cas, la synthese se fait quand meme
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -u scripts/chasse_cas.py
       - name: Rediger la synthese
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

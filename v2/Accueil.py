@@ -8,6 +8,7 @@ pages = {
         st.Page("pages/0_Tableau_de_bord.py", title="Accueil", icon="🧭", default=True),
         st.Page("pages/4_Fiches.py", title="Fiches", icon="🗂️"),
         st.Page("pages/5_Sujets.py", title="Sujets", icon="🌐"),
+                         st.Page("pages/7_Cas.py", title="Cas exemplaires", icon="🌱"),
         st.Page("pages/3_Marches_et_series.py", title="Marchés et séries", icon="📈"),
     ],
     "Comprendre": [

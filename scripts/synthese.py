@@ -148,6 +148,15 @@ def main():
     date, tensions = bloc_tensions(stock)
     series = bloc_series(stock)
     message = f"TENSIONS\n{tensions}\n\n" + "\n\n".join(f"{k}\n{v}" for k, v in series.items())
+    try:
+        cas = lire_hf(stock, "cas/derniers.parquet")
+        cas = cas[cas["date"] >= (MAINTENANT - pd.Timedelta(days=3)).date().isoformat()]
+        if len(cas):
+            message += "\n\nCAS ET PISTES DE LA SEMAINE (acteurs qui changent les règles ou les buts)\n" + "\n".join(
+                f"- [{r['niveau']}] {r['titre']} ({r['ou']}) : {r['ce_qui_change']} Levier de Meadows {r['meadows']} : "
+                f"{r['pourquoi_ce_levier']} Résultat : {r['resultat'] or 'pas encore établi'}." for _, r in cas.iterrows())
+    except Exception:  # noqa: BLE001 : pas encore de cas
+        pass
     consigne = (C.CONFIG / "consignes" / f"{CONSIGNE}.txt").read_text(encoding="utf-8")
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     r = client.messages.create(model=modele, max_tokens=8000, system=consigne,
