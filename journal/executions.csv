@@ -60,3 +60,4 @@ collecte,2026-12-02T03:03:12+00:00,"ECHEC : ParserError : Error tokenizing data.
 rattrapage,2026-12-02T17:49:06+00:00,,2026-12-02T18:22:24+00:00,1998,,,,,,,,,,,,,,,,,,,,,,,742,0,371,0,265,87
 collecte,2026-12-03T02:40:03+00:00,"ECHEC : ParserError : Error tokenizing data. C error: Expected 19 fields in line 144, saw 20
 ",2026-12-03T02:40:03+00:00,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+rattrapage,2026-12-03T21:47:09+00:00,,2026-12-03T21:47:21+00:00,13,,,,,,,,,,,,,,,,,,,,,,,0,0,0,0,236,81
