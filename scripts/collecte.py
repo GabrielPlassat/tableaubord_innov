@@ -551,7 +551,10 @@ def maj_suivi_sources(resultats: dict[str, tuple[int, str]], sources: pd.DataFra
         suivi.at[sid, "articles_dernier_passage"] = str(n)
     suivi.reset_index().rename(columns={"index": "id"}).to_csv(chemin, index=False)
     if desactivees:
-        regs = pd.read_csv(CONFIG / "sources.csv", dtype=str).fillna("")
+        try:
+            regs = pd.read_csv(CONFIG / "sources.csv", dtype=str).fillna("")
+        except pd.errors.ParserError:      # catalogue mal forme : on ne le reecrit pas (on perdrait des lignes)
+            return desactivees
         masque = regs["id"].isin(desactivees) & (regs["actif"] == "oui")
         regs.loc[masque, "actif"] = "non"
         regs.loc[masque, "remarque"] = (regs.loc[masque, "remarque"] + f" | desactivee automatiquement le {aujourd_hui} (30 jours d'echec)").str.strip(" |")
@@ -608,10 +611,13 @@ def main():
     sc = seuils.get("collecte", {})
     global AGE_MAX_JOURS
     AGE_MAX_JOURS = sc.get("age_max_jours", 7)
-    sources = pd.read_csv(CONFIG / "sources.csv", dtype=str).fillna("")
+    # une ligne mal formee du catalogue ne doit jamais arreter toute la collecte : elle est ecartee et signalee
+    lignes_ko = []
+    sources = pd.read_csv(CONFIG / "sources.csv", dtype=str, engine="python",
+                          on_bad_lines=lambda l: lignes_ko.append(l[0]) or None).fillna("")
     actives = sources[(sources["actif"] == "oui") & sources["type"].isin(["RSS", "PERSONNE"])]
     journal = {"tache": "collecte", "debut": MAINTENANT.isoformat(timespec="seconds"), "erreurs": ""}
-    erreurs: list[str] = []
+    erreurs: list[str] = [f"sources.csv : ligne mal formee ecartee ({i})" for i in lignes_ko]
 
     # 1. Flux RSS
     with ThreadPoolExecutor(max_workers=8) as ex:
