@@ -80,3 +80,4 @@ flux-air-fedex,FedEx (fret aérien et express),yahoo,FDX,US,INF,jour,dollars,oui
 flux-route-ue,Fret routier de l'UE (millions de tonnes-km par trimestre),eurostat,road_go_tq_tott?freq=Q&unit=MIO_TKM&tra_type=TOTAL&tra_oper=TOTAL&geo=EU27_2020,EU,INF,trimestre,millions t-km,oui,Eurostat
 flux-route-us-camions,Tonnage des camions aux États-Unis (indice ATA),fred,TRUCKD11,US,INF,mois,indice,oui,FRED
 flux-us-fret-tous-modes,Indice du fret tous modes aux États-Unis,fred,TSIFRGHT,US,INF,mois,indice,oui,FRED
+communs-sill-logiciels,Logiciels libres recommandés par l'État (SILL),json_compte,https://code.gouv.fr/sill/api/catalogi.json,EU,SOL,jour,logiciels,oui,code.gouv.fr ; compte quotidien

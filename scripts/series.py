@@ -186,8 +186,20 @@ def portwatch(code, _pays):
     return d.groupby("date", as_index=False)["n_total"].sum().rename(columns={"n_total": "valeur"}).assign(pays="")[["pays", "date", "valeur"]]
 
 
+def json_compte(code, _pays):
+    """Nombre d'elements d'un catalogue JSON public (ex. logiciels du SILL), note a la date du jour."""
+    j = get(code).json()
+    if isinstance(j, dict):                    # la plus longue liste du document
+        listes = [v for v in j.values() if isinstance(v, list)]
+        j = max(listes, key=len) if listes else []
+    if not isinstance(j, list) or not j:
+        raise RuntimeError("aucune liste trouvee")
+    return pd.DataFrame({"pays": [""], "date": [datetime.now(timezone.utc).date().isoformat()], "valeur": [len(j)]})
+
+
 SOURCES = {"yahoo": yahoo, "stooq": stooq, "ecb": ecb, "imf": imf, "worldbank": worldbank, "owid": owid, "insee": insee,
-           "fred": fred, "eurostat": eurostat, "portwatch": portwatch}
+           "fred": fred, "eurostat": eurostat, "portwatch": portwatch,
+           "json_compte": json_compte}
 
 
 # ---------------------------------------------------------------- stockage
