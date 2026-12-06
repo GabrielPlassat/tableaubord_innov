@@ -13,8 +13,8 @@ aie-actualites,,2026-11-14,HTTP 403,0,ECHEC
 rte-eco2mix-actualites,,2026-11-14,Aucun article lisible,0,ECHEC
 connaissance-des-energies,2026-12-06,,,5,OK
 actu-environnement,,2026-11-14,HTTP 404,0,ECHEC
-revolution-energetique,2026-12-06,,,8,OK
-pv-magazine-france,2026-12-05,2026-12-06,HTTP 503,0,ECHEC
+revolution-energetique,2026-12-06,,,7,OK
+pv-magazine-france,2026-12-06,,,10,OK
 european-energy-review,,2026-11-14,SSLError,0,ECHEC
 carbon-brief,2026-12-06,,,3,OK
 oil-price,2026-12-06,,,15,OK
@@ -26,9 +26,9 @@ fxstreet-devises-crypto,,2026-11-14,HTTP 403,0,ECHEC
 cointelegraph-bitcoin-crypto,2026-12-06,,,29,OK
 xinhua-economie-yuan-chine,,2026-11-14,ConnectionError,0,ECHEC
 epoch-ai-performances-llm,,2026-11-14,HTTP 404,0,ECHEC
-github-trending-tous-langages,2026-12-06,,,16,OK
-github-trending-python,2026-12-06,,,24,OK
-github-trending-javascript,2026-12-06,,,9,OK
+github-trending-tous-langages,2026-12-06,,,11,OK
+github-trending-python,2026-12-06,,,14,OK
+github-trending-javascript,2026-12-06,,,11,OK
 changelog-nightly,,2026-11-14,HTTP 404,0,ECHEC
 hugging-face-daily-papers,2026-12-06,,,50,OK
 hugging-face-blog-officiel,2026-12-06,,,11,OK
@@ -37,7 +37,7 @@ benedict-evans,2026-12-06,,,0,OK
 stephane-schultz-15marches,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 azeem-azhar,2026-12-06,,,3,OK
 jack-clark,2026-12-06,,,1,OK
-kate-raworth,2026-12-06,,,0,OK
+kate-raworth,2026-12-06,2026-12-06,Aucun article lisible,0,ECHEC
 tariq-krim,2026-12-06,,,2,OK
 philippe-meda,2026-12-06,,,0,OK
 bernard-marr,2026-12-06,,,4,OK
@@ -105,17 +105,17 @@ scroll-in,2026-12-06,,,100,OK
 the-wire,,2026-11-14,Aucun article lisible,0,ECHEC
 mongabay-india,2026-12-06,,,11,OK
 amar-ujala,2026-12-06,,,11,OK
-dawn,2026-12-06,,,28,OK
+dawn,2026-12-06,,,29,OK
 the-daily-star-bangladesh,2026-12-06,,,0,OK
 mongabay-indonesia,2026-12-06,,,20,OK
-cnn-indonesia,2026-12-06,,,10,OK
-vnexpress,2026-12-06,,,55,OK
+cnn-indonesia,2026-12-06,,,100,OK
+vnexpress,2026-12-06,,,56,OK
 rappler,2026-12-06,,,10,OK
 cna-channel-newsasia,2026-12-06,,,20,OK
 allafrica-derniers-titres,2026-12-06,,,33,OK
-premium-times,2026-12-06,,,15,OK
+premium-times,2026-12-06,2026-12-06,Aucun article lisible,0,ECHEC
 techcabal,2026-12-06,,,10,OK
-daily-maverick,2026-12-06,,,46,OK
+daily-maverick,2026-12-06,,,47,OK
 the-conversation-africa,2026-12-06,,,20,OK
 jeune-afrique,2026-12-06,,,30,OK
 addis-standard,,2026-11-14,HTTP 403,0,ECHEC
@@ -127,10 +127,10 @@ el-desconcierto,,2026-11-14,HTTP 404,0,ECHEC
 animal-politico,,2026-11-14,HTTP 504,0,SIGNALEE
 attaqa,2026-12-06,,,10,OK
 al-jazeera-english,2026-12-06,,,25,OK
-the-national-eau,2026-12-06,,,100,OK
+the-national-eau,2026-12-06,,,87,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
-mada-masr,2026-12-06,,,4,OK
-tass,2026-12-06,,,71,OK
+mada-masr,2026-12-06,,,3,OK
+tass,2026-12-06,,,87,OK
 kommersant,2026-12-06,,,100,OK
 meduza,2026-12-06,,,30,OK
 global-voices,2026-12-06,,,14,OK
@@ -149,7 +149,7 @@ yes-magazine,2026-12-06,,,0,OK
 the-better-india,2026-12-06,,,45,OK
 eco-business,2026-12-06,,,17,OK
 agencia-publica,2026-12-06,,,10,OK
-forum-monnaie-libre,2026-12-06,,,8,OK
+forum-monnaie-libre,2026-12-06,,,10,OK
 adullact,2026-12-06,,,0,OK
 eclipse-newsroom,2026-12-06,,,1,OK
 wiki-resilience-territoire,2026-12-06,,,1,OK
