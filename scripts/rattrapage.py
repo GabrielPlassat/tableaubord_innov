@@ -150,7 +150,11 @@ def main():
     attente = attente.assign(rang=attente.groupby("aire_source").cumcount()).sort_values("rang").head(reste)
     version = modeles().get("consigne_fiche", "v3")
 
+    fin_travail = debut + cs.get("minutes_travail", 90) * 60   # au-dela : on garde le temps d'ecrire
+
     def une(i):
+        if time.time() > fin_travail:
+            return i, (None, "temps limite")
         r = df.loc[i]
         texte = C.lire_page(r["url"]) or r["extrait"]
         try:
@@ -185,6 +189,9 @@ def main():
     lot = cs.get("lot_vecteurs", 32)
     textes = [texte_pour_vecteur(r) for _, r in sans.iterrows()]
     for k in range(0, len(textes), lot):
+        if time.time() > fin_travail:
+            bilan["vecteurs_reportes"] = len(textes) - len(nouveaux)
+            break
         for essai in range(3):
             try:
                 rep = albert.client.embeddings.create(model=modele_vec, input=textes[k:k + lot])
