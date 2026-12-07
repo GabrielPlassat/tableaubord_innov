@@ -28,10 +28,7 @@ def axe_html(code):
 
 st.title("◈ Radar des tensions")
 if st.button("Recharger les données"):
-    lire_hf.clear()
-    lire_texte_hf.clear()
-    lister_hf.clear()
-    charger_series.clear()
+    st.cache_data.clear()          # toutes les données gardées en mémoire, fiches comprises
     st.rerun()
 
 
@@ -44,22 +41,34 @@ fichiers = [f for f in lister_hf("sujets/etiquettes_") if f.endswith(".parquet")
 et_t = lire_hf(fichiers[-1]) if fichiers else None
 date_t = fichiers[-1].split("_")[-1].removesuffix(".parquet") if fichiers else pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
 ids = {i for v in et_t.get("ids", pd.Series(dtype=str)).fillna("") for i in str(v).split(";") if i} if et_t is not None else set()
-fin = pd.Timestamp(date_t)
-debut = fin - pd.Timedelta(days=14)
+maintenant = pd.Timestamp.now(tz="UTC").tz_localize(None)
+d_t = pd.Timestamp(date_t)
 morceaux = []
-for mois in sorted({f"{fin:%Y-%m}", f"{debut:%Y-%m}"}):
+for mois in sorted({f"{maintenant:%Y-%m}", f"{maintenant - pd.Timedelta(days=15):%Y-%m}",
+                    f"{d_t:%Y-%m}", f"{d_t - pd.Timedelta(days=15):%Y-%m}"}):
     fi, _ = charger_fiches(mois)
     if fi is not None:
         morceaux.append(fi)
-fenetre = pd.concat(morceaux, ignore_index=True) if morceaux else pd.DataFrame()
+tout = pd.concat(morceaux, ignore_index=True) if morceaux else pd.DataFrame()
 pays_sujets = set()
-if len(fenetre):
-    dc = pd.to_datetime(fenetre["date_collecte"], errors="coerce", utc=True).dt.tz_localize(None)
-    fenetre = fenetre[(dc >= debut) & (dc < fin + pd.Timedelta(days=1))]
+derniere_collecte = None
+synthese = lire_texte_hf("synthese/derniere.md")
+date_s = ""
+if synthese and "synthese du" in synthese.partition("-->")[0]:
+    date_s = synthese.partition("-->")[0].split("synthese du ")[-1].split(" ;")[0]
+if len(tout):
+    dc = pd.to_datetime(tout["date_collecte"], errors="coerce", utc=True).dt.tz_localize(None)
+    derniere_collecte = dc.max()
+    if "pays" in tout:
+        pays_sujets = pays_de(tout.loc[tout["id"].isin(ids), "pays"])
+    fin = derniere_collecte.normalize()
+    debut = fin - pd.Timedelta(days=13)
+    fenetre = tout[(dc >= debut) & (dc < fin + pd.Timedelta(days=1))]
     fiches = fenetre[fenetre.get("resume", pd.Series("", index=fenetre.index)).fillna("").astype(str).str.len() > 0]
-    if "pays" in fenetre:
-        pays_sujets = pays_de(fenetre.loc[fenetre["id"].isin(ids), "pays"])
-    st.caption(f"Volume traité du {debut:%d/%m} au {fin:%d/%m/%Y} (14 jours, la fenêtre des sujets)")
+    st.markdown(f"**Mises à jour** · collecte : {derniere_collecte:%d/%m %H:%M} UTC · lecture des agents : "
+                f"{pd.Timestamp(date_t):%d/%m} · synthèse : {pd.Timestamp(date_s):%d/%m}" if date_s else
+                f"**Mises à jour** · collecte : {derniere_collecte:%d/%m %H:%M} UTC · lecture des agents : {pd.Timestamp(date_t):%d/%m}")
+    st.caption(f"Volume traité du {debut:%d/%m} au {fin:%d/%m/%Y} (14 derniers jours de collecte)")
     c = st.columns(5)
     c[0].metric("Articles collectés", f"{len(fenetre):,}".replace(",", " "),
                 help="Articles lus dans les flux RSS et GDELT, après dédoublonnage.")
@@ -73,12 +82,11 @@ if len(fenetre):
                      f"sujets regroupant {len(ids):,} articles.".replace(",", " "))
 
 # ------------------------------------------------------------ synthèse
-synthese = lire_texte_hf("synthese/derniere.md")
 st.header("La semaine vue d'Europe")
 if synthese:
     entete, _, corps = synthese.partition("-->")
     date_s = entete.split("synthese du ")[-1].split(" ;")[0] if "synthese du" in entete else ""
-    st.caption(f"Synthèse rédigée par Claude Opus le {date_s}, à partir des tensions, des marchés et des flux "
+    st.caption(f"Synthèse rédigée par Claude Opus le {pd.Timestamp(date_s):%d/%m/%Y}, à partir des tensions, des marchés et des flux "
                "logistiques ci-dessous. Une lecture, pas une vérité : vérifiez les chiffres dans les blocs suivants.")
     with st.container(border=True):
         st.markdown(corps.strip() if corps else synthese)
