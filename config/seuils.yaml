@@ -42,6 +42,7 @@ collecte:                      # L5, sections 3.4 et 3.5 (Sprint 2)
     EU: 120
     US: 100
   age_max_jours: 7            # on ignore les articles publies il y a plus de 7 jours
+  minutes_totales: 42         # le classement s'arrete pour que la collecte finisse avant 50 min
   titre_jours_doublon: 3       # deux titres quasi identiques a moins de 3 jours = une seule fiche
   titre_similarite_min: 0.8    # part de mots communs (0 a 1) pour juger deux titres identiques
   texte_min_flux: 500          # en dessous (caracteres), on tente de lire la page pour mesurer le texte
@@ -53,13 +54,14 @@ classement:                    # Sprint 3 : classement par Albert dans la collec
   fiches_par_jour: 700         # quota d'Albert : environ 1 000 requetes et 2,5 millions de mots-jetons par jour et par modele
   fiches_max_par_passage: 250  # au plus par collecte : GitHub ne lance qu'environ 3 collectes par jour
   fils: 3                      # fiches demandees en parallele
-  tri_rattrapage_max: 6000     # articles anciens tries au plus par nuit (300 requetes par lots de 20)
+  tri_rattrapage_max: 3000     # articles anciens tries au plus par nuit (150 requetes par lots de 20)
 
 sujets:                        # Sprint 3 : vecteurs et regroupement des sujets (travail de nuit)
   fenetre_jours: 14            # on regroupe les articles des 14 derniers jours
   similarite_min: 0.85         # 0 a 1 : au-dessus, deux articles traitent du meme sujet (a regler a l'usage)
   taille_min: 3                # un sujet compte au moins 3 articles
   vecteurs_max: 20000          # vecteurs calcules au plus par nuit
+  minutes_travail: 90          # tri, fiches et vecteurs s'arretent apres 90 min (la tache est coupee a 120)
   lot_vecteurs: 32             # textes envoyes a Albert par requete
 
 agents:                        # Sprint 4
