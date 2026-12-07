@@ -632,11 +632,13 @@ def main():
     manuels = lire_ajouts_manuels()
     bruts = manuels + bruts
 
+    print(f"[{time.time() - debut:5.0f} s] flux RSS lus", flush=True)
     # 2. GDELT pour les aires faibles
     gd, n_req, err_gd = lire_gdelt(lire_yaml("gdelt.yaml"))
     erreurs += err_gd
     bruts += gd
 
+    print(f"[{time.time() - debut:5.0f} s] GDELT lu", flush=True)
     # 3. Dedoublonnage contre le mois en cours et le precedent
     stock = Stockage()
     mois = MAINTENANT.strftime("%Y-%m")
@@ -650,6 +652,7 @@ def main():
     # 4. Plafond par aire
     nouveaux, ecartes = appliquer_plafond(nouveaux, existant, sc.get("plafond_par_aire_jour", {"defaut": 150}))
 
+    print(f"[{time.time() - debut:5.0f} s] dedoublonnage et plafond faits", flush=True)
     # 5. Texte disponible : celui du flux, sinon la page (gardee en memoire, jamais stockee)
     seuil_txt = sc.get("texte_min_flux", 500)
     a_lire = [a for a in nouveaux if len(a["_texte"]) < seuil_txt][: sc.get("pages_max_par_passage", 300)]
@@ -665,6 +668,7 @@ def main():
         a["extrait"] = a["_texte"][: sc.get("extrait_max", 280)]
         a["_texte_flux"] = a.pop("_texte")
 
+    print(f"[{time.time() - debut:5.0f} s] pages lues", flush=True)
     # 5 bis. Classement par Albert (tri, puis fiche dans la limite du quota)
     # Albert est parfois sature (surtout en journee) : le classement a un temps limite. Au-dela, on ecrit
     # quand meme le stock ; ce qui n'est pas classe sera repris par le rattrapage de la nuit.
@@ -690,6 +694,7 @@ def main():
         a.pop("_texte_flux", None)
     del textes
 
+    print(f"[{time.time() - debut:5.0f} s] classement termine ou interrompu", flush=True)
     # 6. Numerotation et ecriture
     jour = MAINTENANT.strftime("%Y%m%d")
     deja = existant["id"].astype(str).str.startswith(f"F-{jour}").sum() if len(existant) else 0
