@@ -1,8 +1,8 @@
 id,dernier_succes,premier_echec,derniere_erreur,articles_dernier_passage,statut
 insee-informations-rapides,2026-12-09,,,1,OK
-insee-communiques-de-presse,2026-12-09,,,4,OK
+insee-communiques-de-presse,2026-12-09,,,3,OK
 banque-de-france-publications,,2026-11-14,HTTP 404,0,ECHEC
-bce-communiques-officiels,2026-12-09,,,8,OK
+bce-communiques-officiels,2026-12-09,,,4,OK
 ocde-actualites,,2026-11-14,HTTP 403,0,ECHEC
 fmi-actualites,,2026-11-14,HTTP 404,0,ECHEC
 le-grand-continent,2026-12-09,,,10,OK
@@ -16,29 +16,29 @@ actu-environnement,,2026-11-14,HTTP 404,0,ECHEC
 revolution-energetique,2026-12-09,,,6,OK
 pv-magazine-france,2026-12-09,,,10,OK
 european-energy-review,,2026-11-14,SSLError,0,ECHEC
-carbon-brief,2026-12-09,,,4,OK
+carbon-brief,2026-12-09,,,5,OK
 oil-price,2026-12-09,,,15,OK
 enerzine,2026-12-09,,,10,OK
 investing-com-petrole-commodites,2026-12-09,,,10,OK
 energytrend-prix-solaire,,2026-11-14,HTTP 404,0,ECHEC
-bloombergnef-batteries-energie,2026-12-09,,,3,OK
+bloombergnef-batteries-energie,2026-12-09,,,2,OK
 fxstreet-devises-crypto,,2026-11-14,HTTP 403,0,ECHEC
 cointelegraph-bitcoin-crypto,2026-12-09,,,30,OK
 xinhua-economie-yuan-chine,,2026-11-14,ConnectionError,0,ECHEC
 epoch-ai-performances-llm,,2026-11-14,HTTP 404,0,ECHEC
-github-trending-tous-langages,2026-12-09,,,21,OK
-github-trending-python,2026-12-09,,,20,OK
-github-trending-javascript,2026-12-09,,,9,OK
+github-trending-tous-langages,2026-12-09,,,13,OK
+github-trending-python,2026-12-09,,,19,OK
+github-trending-javascript,2026-12-09,,,10,OK
 changelog-nightly,,2026-11-14,HTTP 404,0,ECHEC
 hugging-face-daily-papers,2026-12-09,,,50,OK
-hugging-face-blog-officiel,2026-12-09,,,7,OK
+hugging-face-blog-officiel,2026-12-09,,,9,OK
 hf-leaderboard-chatbot-arena,,2026-11-14,HTTP 401,0,ECHEC
 benedict-evans,2026-12-09,,,0,OK
 stephane-schultz-15marches,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
-azeem-azhar,2026-12-09,,,2,OK
+azeem-azhar,2026-12-09,,,3,OK
 jack-clark,2026-12-09,,,1,OK
 kate-raworth,2026-12-09,,,0,OK
-tariq-krim,2026-12-09,,,2,OK
+tariq-krim,2026-12-09,,,1,OK
 philippe-meda,2026-12-09,,,0,OK
 bernard-marr,2026-12-09,,,4,OK
 roger-spitz,,2026-11-14,HTTP 404,0,ECHEC
@@ -66,9 +66,9 @@ parlement-eu-communiques-comites,,2026-11-14,HTTP 403,0,ECHEC
 eur-lex-nouvelles-publications-en,,2026-11-14,Aucun article lisible,0,ECHEC
 eur-lex-nouvelles-publications-fr,,2026-11-14,Aucun article lisible,0,ECHEC
 ai-act-observatory,2026-12-09,,,0,OK
-federal-register-toutes-agences,2026-12-09,,,6,OK
-federal-register-dept-of-energy,2026-12-09,,,26,OK
-federal-register-dept-of-transportation,2026-12-09,,,21,OK
+federal-register-toutes-agences,2026-12-09,,,8,OK
+federal-register-dept-of-energy,2026-12-09,,,31,OK
+federal-register-dept-of-transportation,2026-12-09,,,31,OK
 ftc-communiques-officiels,,2026-11-14,HTTP 403,0,ECHEC
 nist-actualites-standards-tech,2026-12-09,,,2,OK
 tech-policy-press,,2026-11-14,Aucun article lisible,0,ECHEC
@@ -84,9 +84,9 @@ techniques-ingenieur,,2026-11-14,Aucun article lisible,0,ECHEC
 decideurs-magazine,,2026-11-14,HTTP 404,0,ECHEC
 the-batch-deeplearning-ai,,2026-11-14,HTTP 403,0,ECHEC
 venturebeat-ai,,2026-11-14,HTTP 429,0,SIGNALEE
-nature-news,2026-12-09,,,64,OK
+nature-news,2026-12-09,,,75,OK
 commission-eu-dae-numerique-ia,2026-12-09,,,30,OK
-commission-eu-dg-ener-energie,2026-12-09,,,1,OK
+commission-eu-dg-ener-energie,2026-12-09,,,2,OK
 commission-eu-dg-move-transport,,2026-11-14,HTTP 404,0,ECHEC
 commission-eu-dg-connect,,2026-11-14,HTTP 404,0,ECHEC
 jrc-science-hub-actualites,,2026-11-14,HTTP 404,0,SIGNALEE
@@ -105,7 +105,7 @@ scroll-in,2026-12-09,,,100,OK
 the-wire,,2026-11-14,Aucun article lisible,0,ECHEC
 mongabay-india,2026-12-09,,,11,OK
 amar-ujala,2026-12-09,,,11,OK
-dawn,2026-12-09,,,27,OK
+dawn,2026-12-09,,,28,OK
 the-daily-star-bangladesh,2026-12-09,,,0,OK
 mongabay-indonesia,2026-12-09,,,20,OK
 cnn-indonesia,2026-12-09,,,10,OK
@@ -115,7 +115,7 @@ cna-channel-newsasia,2026-12-09,,,20,OK
 allafrica-derniers-titres,2026-12-09,,,32,OK
 premium-times,2026-12-09,,,15,OK
 techcabal,2026-12-09,,,10,OK
-daily-maverick,2026-12-09,,,44,OK
+daily-maverick,2026-12-09,,,46,OK
 the-conversation-africa,2026-12-09,,,17,OK
 jeune-afrique,2026-12-09,,,30,OK
 addis-standard,,2026-11-14,HTTP 403,0,ECHEC
@@ -129,14 +129,14 @@ attaqa,2026-12-09,,,10,OK
 al-jazeera-english,2026-12-09,,,25,OK
 the-national-eau,2026-12-09,,,100,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
-mada-masr,2026-12-09,,,4,OK
+mada-masr,2026-12-09,,,3,OK
 tass,2026-12-09,,,100,OK
 kommersant,2026-12-09,,,100,OK
 meduza,2026-12-09,,,30,OK
 global-voices,2026-12-09,,,15,OK
-global-voices-en-francais,2026-12-09,,,2,OK
+global-voices-en-francais,2026-12-09,,,1,OK
 dialogue-earth,2026-12-09,,,5,OK
-dialogue-earth-en-espagnol,2026-12-09,,,1,OK
+dialogue-earth-en-espagnol,2026-12-09,,,2,OK
 ithome,2026-12-09,,,60,OK
 pandaily,2026-12-09,,,20,OK
 sixth-tone,2026-12-09,,,51,OK
@@ -145,11 +145,11 @@ rest-of-world,2026-12-09,,,3,OK
 reasons-to-be-cheerful,2026-12-09,,,4,OK
 shareable,2026-12-09,,,0,OK
 the-news-coop,2026-12-09,,,12,OK
-yes-magazine,2026-12-09,,,0,OK
-the-better-india,2026-12-09,,,36,OK
-eco-business,2026-12-09,,,19,OK
+yes-magazine,2026-12-09,,,1,OK
+the-better-india,2026-12-09,,,37,OK
+eco-business,2026-12-09,,,20,OK
 agencia-publica,2026-12-09,,,10,OK
-forum-monnaie-libre,2026-12-09,,,8,OK
+forum-monnaie-libre,2026-12-09,,,6,OK
 adullact,2026-12-09,,,0,OK
 eclipse-newsroom,2026-12-09,,,3,OK
 wiki-resilience-territoire,2026-12-09,,,1,OK
