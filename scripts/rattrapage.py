@@ -151,9 +151,11 @@ def main():
     version = modeles().get("consigne_fiche", "v3")
 
     fin_travail = debut + cs.get("minutes_travail", 90) * 60   # au-dela : on garde le temps d'ecrire
+    # les fiches ne prennent que la premiere partie du temps : les vecteurs (indispensables aux sujets) passent ensuite
+    fin_fiches = debut + cs.get("minutes_fiches", 45) * 60
 
     def une(i):
-        if time.time() > fin_travail:
+        if time.time() > fin_fiches:
             return i, (None, "temps limite")
         r = df.loc[i]
         texte = C.lire_page(r["url"]) or r["extrait"]

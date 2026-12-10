@@ -683,7 +683,8 @@ def main():
     fil = threading.Thread(target=_classer, daemon=True)
     fil.start()
     fil.join(timeout=max(60, sc.get("minutes_totales", 42) * 60 - (time.time() - debut)))
-    if fil.is_alive():
+    interrompu = fil.is_alive()
+    if interrompu:
         erreurs.append("classement interrompu (temps limite atteint, Albert lent) : repris par le rattrapage")
         nouveaux = [dict(a) for a in nouveaux]        # copie figee : le fil en cours ne modifie plus ce qu'on ecrit
     elif "e" in resultat:
@@ -759,3 +760,7 @@ if __name__ == "__main__":
                         "fin": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                         "erreurs": f"ECHEC : {type(e).__name__} : {e}"[:500]})
         raise
+    # Tout est ecrit : on sort sans attendre un classement interrompu encore en cours en arriere-plan
+    # (sinon Python attend la fin des appels a Albert et GitHub coupe la tache a 50 minutes).
+    sys.stdout.flush()
+    os._exit(0)
