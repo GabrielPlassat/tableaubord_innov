@@ -145,9 +145,11 @@ def main():
     reste = max(0, cc.get("fiches_par_jour", 700) - deja)
     limite = (MAINTENANT - timedelta(days=3)).isoformat()
     attente = df[(df["tri"].isin(["OUI", "DOUTE"])) & (df["classe"].astype(str).str.lower() != "true") & (df["date_collecte"] >= limite)]
-    # a part egale entre les aires, les plus recents d'abord
+    # meme ordre de priorite que la collecte (ajouts et veille, solutions, sources rares ; aires a tour de role),
+    # les plus recents d'abord dans chaque groupe
     attente = attente.sort_values("date_collecte", ascending=False)
-    attente = attente.assign(rang=attente.groupby("aire_source").cumcount()).sort_values("rang").head(reste)
+    ordre = C.ordonner_pour_fiches(attente.assign(_i=attente.index).to_dict("records"))
+    attente = attente.loc[[a["_i"] for a in ordre]].head(reste)
     version = modeles().get("consigne_fiche", "v3")
 
     fin_travail = debut + cs.get("minutes_travail", 90) * 60   # au-dela : on garde le temps d'ecrire
