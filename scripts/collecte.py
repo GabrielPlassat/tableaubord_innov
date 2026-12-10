@@ -302,6 +302,66 @@ def lire_page(url: str) -> str:
 
 # ---------------------------------------------------------------- classement (Sprint 3)
 
+# ---------------------------------------------------------------- priorites des fiches
+# Albert ne peut pas ficher tous les articles pertinents : on choisit d'abord ceux qui servent le plus
+# la chasse aux cas et le regard hors d'Occident.
+MOTS_SOLUTIONS = [
+    "cooperative", "coopérative", "co-op", "commons", "communs", "community", "communauté", "communautaire",
+    "initiative", "grassroots", "village", "local currency", "monnaie locale", "time bank", "banque de temps",
+    "mutual", "mutuelle", "self-help", "association", "collectif", "collective", "citizens", "citoyen",
+    "participatory", "participatif", "pilot", "pilote", "reuse", "réemploi", "repair", "réparation", "agroecolog",
+    "agroécolog", "open source", "logiciel libre", "solidar", "farmers", "agriculteurs", "women's", "femmes",
+    "indigenous", "autochtone", "tontine", "stokvel", "savings group", "microfinance", "commune",
+]
+AIRES_OCCIDENT = {"EU", "US", "OC"}
+
+
+def _sources_solutions() -> set:
+    try:
+        d = pd.read_csv(CONFIG / "sources.csv", dtype=str, engine="python", on_bad_lines="skip").fillna("")
+        return set(d.loc[d["lentilles_attendues"].str.contains("SOL|MON"), "id"])
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def palier(a: dict, sources_sol: set, vus: dict) -> int:
+    """0 = ajout manuel ou veille par nom ; 1 = source de solutions ou d'autres richesses ;
+    2 = titre evoquant une initiative ou un collectif ; 3 = source rare (peu d'articles dans le lot) ; 4 = le reste."""
+    if a.get("type_source") == "MANUEL" or "veille :" in str(a.get("source_nom", "")):
+        return 0
+    if a.get("source_id") in sources_sol:
+        return 1
+    titre = f"{a.get('titre_original', '')} {a.get('extrait', '')}".lower()
+    if any(m in titre for m in MOTS_SOLUTIONS):
+        return 2
+    if vus.get(a.get("source_id"), 0) <= 3:
+        return 3
+    return 4
+
+
+def ordonner_pour_fiches(articles: list[dict]) -> list[dict]:
+    """Ordre de passage chez Albert : par palier, puis a tour de role entre les aires
+    (hors Occident d'abord), OUI avant DOUTE."""
+    sources_sol = _sources_solutions()
+    vus: dict = {}
+    for a in articles:
+        vus[a.get("source_id")] = vus.get(a.get("source_id"), 0) + 1
+    paliers: dict[int, list[dict]] = {}
+    for a in articles:
+        paliers.setdefault(palier(a, sources_sol, vus), []).append(a)
+    ordre = []
+    for p in sorted(paliers):
+        groupes: dict[str, list[dict]] = {}
+        for a in sorted(paliers[p], key=lambda x: x.get("tri") != "OUI"):
+            groupes.setdefault(a.get("aire_source", ""), []).append(a)
+        aires = sorted(groupes, key=lambda x: x in AIRES_OCCIDENT)
+        while any(groupes.values()):
+            for aire in aires:
+                if groupes[aire]:
+                    ordre.append(groupes[aire].pop(0))
+    return ordre
+
+
 def classer(nouveaux: list[dict], textes: dict, existant: pd.DataFrame, conf: dict) -> dict:
     """Tri par lots de tous les nouveaux articles, puis fiche pour les OUI et DOUTE, dans la
     limite du quota quotidien d'Albert, a part egale entre les aires. Modifie les articles
@@ -324,17 +384,10 @@ def classer(nouveaux: list[dict], textes: dict, existant: pd.DataFrame, conf: di
         deja = existant["date_classement"].fillna("").astype(str).str.startswith(jour).sum()
     reste = max(0, min(conf.get("fiches_par_jour", 700) - deja, conf.get("fiches_max_par_passage", 150)))
 
-    # a part egale entre les aires : on prend tour a tour un article de chaque aire
-    candidats: dict[str, list[dict]] = {}
-    for a in nouveaux:
-        if a["tri"] != "NON":
-            candidats.setdefault(a["aire_source"], []).append(a)
-    choisis = []
-    while len(choisis) < reste and any(candidats.values()):
-        for aire in list(candidats):
-            if candidats[aire] and len(choisis) < reste:
-                choisis.append(candidats[aire].pop(0))
-    c["fiches_reportees"] = sum(len(v) for v in candidats.values())
+    # ordre de priorite : ajouts manuels et veille, solutions, sources rares ; aires a tour de role
+    file = ordonner_pour_fiches([a for a in nouveaux if a["tri"] != "NON"])
+    choisis = file[:reste]
+    c["fiches_reportees"] = len(file) - len(choisis)
 
     def une(a):
         texte = a["_texte_flux"] if len(a["_texte_flux"]) >= 500 else (textes.get(a["url"]) or a["_texte_flux"])
