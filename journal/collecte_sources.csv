@@ -13,7 +13,7 @@ aie-actualites,,2026-11-14,HTTP 403,0,ECHEC
 rte-eco2mix-actualites,,2026-11-14,Aucun article lisible,0,ECHEC
 connaissance-des-energies,2026-12-13,,,3,OK
 actu-environnement,,2026-11-14,HTTP 404,0,ECHEC
-revolution-energetique,2026-12-13,,,5,OK
+revolution-energetique,2026-12-13,,,6,OK
 pv-magazine-france,2026-12-13,,,10,OK
 european-energy-review,,2026-11-14,SSLError,0,ECHEC
 carbon-brief,2026-12-13,,,6,OK
@@ -27,8 +27,8 @@ cointelegraph-bitcoin-crypto,2026-12-13,,,28,OK
 xinhua-economie-yuan-chine,,2026-11-14,ConnectionError,0,ECHEC
 epoch-ai-performances-llm,,2026-11-14,HTTP 404,0,ECHEC
 github-trending-tous-langages,2026-12-13,,,12,OK
-github-trending-python,2026-12-13,,,16,OK
-github-trending-javascript,2026-12-13,,,11,OK
+github-trending-python,2026-12-13,,,14,OK
+github-trending-javascript,2026-12-13,,,9,OK
 changelog-nightly,,2026-11-14,HTTP 404,0,ECHEC
 hugging-face-daily-papers,2026-12-13,,,50,OK
 hugging-face-blog-officiel,2026-12-13,,,13,OK
@@ -37,7 +37,7 @@ benedict-evans,2026-12-13,,,0,OK
 stephane-schultz-15marches,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 azeem-azhar,2026-12-13,,,4,OK
 jack-clark,2026-12-13,,,1,OK
-kate-raworth,2026-12-12,2026-12-13,Aucun article lisible,0,ECHEC
+kate-raworth,2026-12-13,,,0,OK
 tariq-krim,2026-12-13,,,1,OK
 philippe-meda,2026-12-13,,,0,OK
 bernard-marr,2026-12-11,2026-12-12,ReadTimeout,0,ECHEC
@@ -114,9 +114,9 @@ rappler,2026-12-13,,,10,OK
 cna-channel-newsasia,2026-12-13,,,20,OK
 allafrica-derniers-titres,2026-12-13,,,32,OK
 premium-times,2026-12-13,,,15,OK
-techcabal,2026-12-12,2026-12-13,ReadTimeout,0,ECHEC
-daily-maverick,2026-12-13,,,47,OK
-the-conversation-africa,2026-12-13,,,19,OK
+techcabal,2026-12-13,,,10,OK
+daily-maverick,2026-12-13,,,49,OK
+the-conversation-africa,2026-12-13,,,20,OK
 jeune-afrique,2026-12-13,,,30,OK
 addis-standard,,2026-11-14,HTTP 403,0,ECHEC
 mongabay-latam,2026-12-13,,,30,OK
@@ -125,22 +125,22 @@ folha-de-s-paulo,2026-12-13,,,100,OK
 ciper-chile,2026-12-13,,,16,OK
 el-desconcierto,,2026-11-14,HTTP 404,0,ECHEC
 animal-politico,,2026-11-14,HTTP 504,0,SIGNALEE
-attaqa,2026-12-13,,,10,OK
+attaqa,2026-12-13,,,9,OK
 al-jazeera-english,2026-12-13,,,25,OK
-the-national-eau,2026-12-13,,,96,OK
+the-national-eau,2026-12-13,,,69,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
-mada-masr,2026-12-13,,,5,OK
-tass,2026-12-13,,,56,OK
+mada-masr,2026-12-13,,,7,OK
+tass,2026-12-13,,,63,OK
 kommersant,2026-12-13,,,100,OK
 meduza,2026-12-13,,,30,OK
-global-voices,2026-12-13,,,14,OK
+global-voices,2026-12-13,,,13,OK
 global-voices-en-francais,2026-12-13,,,2,OK
 dialogue-earth,2026-12-13,,,5,OK
 dialogue-earth-en-espagnol,2026-12-13,,,1,OK
 ithome,2026-12-13,,,60,OK
 pandaily,2026-12-13,,,20,OK
 sixth-tone,2026-12-13,,,51,OK
-pie-de-pagina,2026-12-13,,,6,OK
+pie-de-pagina,2026-12-13,,,7,OK
 rest-of-world,2026-12-13,,,2,OK
 reasons-to-be-cheerful,2026-12-13,,,4,OK
 shareable,2026-12-13,,,0,OK
