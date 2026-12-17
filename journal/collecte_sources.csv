@@ -13,10 +13,10 @@ aie-actualites,,2026-11-14,HTTP 403,0,ECHEC
 rte-eco2mix-actualites,,2026-11-14,Aucun article lisible,0,ECHEC
 connaissance-des-energies,2026-12-17,,,3,OK
 actu-environnement,,2026-11-14,HTTP 404,0,ECHEC
-revolution-energetique,2026-12-17,,,8,OK
+revolution-energetique,2026-12-17,,,9,OK
 pv-magazine-france,2026-12-17,,,10,OK
 european-energy-review,,2026-11-14,SSLError,0,ECHEC
-carbon-brief,2026-12-17,,,5,OK
+carbon-brief,2026-12-17,,,4,OK
 oil-price,2026-12-17,,,15,OK
 enerzine,2026-12-17,,,10,OK
 investing-com-petrole-commodites,2026-12-17,,,10,OK
@@ -66,9 +66,9 @@ parlement-eu-communiques-comites,,2026-11-14,HTTP 403,0,ECHEC
 eur-lex-nouvelles-publications-en,,2026-11-14,Aucun article lisible,0,ECHEC
 eur-lex-nouvelles-publications-fr,,2026-11-14,Aucun article lisible,0,ECHEC
 ai-act-observatory,2026-12-17,,,0,OK
-federal-register-toutes-agences,2026-12-17,,,8,OK
-federal-register-dept-of-energy,2026-12-17,,,47,OK
-federal-register-dept-of-transportation,2026-12-17,,,57,OK
+federal-register-toutes-agences,2026-12-17,,,7,OK
+federal-register-dept-of-energy,2026-12-17,,,36,OK
+federal-register-dept-of-transportation,2026-12-17,,,42,OK
 ftc-communiques-officiels,,2026-11-14,HTTP 403,0,ECHEC
 nist-actualites-standards-tech,2026-12-17,,,0,OK
 tech-policy-press,,2026-11-14,Aucun article lisible,0,ECHEC
@@ -108,15 +108,15 @@ amar-ujala,2026-12-17,,,11,OK
 dawn,2026-12-17,,,29,OK
 the-daily-star-bangladesh,2026-12-17,,,0,OK
 mongabay-indonesia,2026-12-17,,,20,OK
-cnn-indonesia,2026-12-17,,,100,OK
-vnexpress,2026-12-17,,,45,OK
+cnn-indonesia,2026-12-17,,,10,OK
+vnexpress,2026-12-17,,,46,OK
 rappler,2026-12-17,,,10,OK
 cna-channel-newsasia,2026-12-17,,,20,OK
-allafrica-derniers-titres,2026-12-17,,,31,OK
+allafrica-derniers-titres,2026-12-17,,,33,OK
 premium-times,2026-12-17,,,15,OK
 techcabal,2026-12-17,,,10,OK
-daily-maverick,2026-12-17,,,46,OK
-the-conversation-africa,2026-12-17,,,19,OK
+daily-maverick,2026-12-17,,,47,OK
+the-conversation-africa,2026-12-17,,,20,OK
 jeune-afrique,2026-12-17,,,30,OK
 addis-standard,,2026-11-14,HTTP 403,0,ECHEC
 mongabay-latam,2026-12-17,,,30,OK
@@ -135,7 +135,7 @@ kommersant,2026-12-17,,,100,OK
 meduza,2026-12-17,,,30,OK
 global-voices,2026-12-17,,,12,OK
 global-voices-en-francais,2026-12-17,,,3,OK
-dialogue-earth,2026-12-17,,,5,OK
+dialogue-earth,2026-12-17,,,6,OK
 dialogue-earth-en-espagnol,2026-12-17,,,1,OK
 ithome,2026-12-17,,,60,OK
 pandaily,2026-12-17,,,20,OK
@@ -147,7 +147,7 @@ shareable,2026-12-17,,,1,OK
 the-news-coop,2026-12-17,,,12,OK
 yes-magazine,2026-12-17,,,0,OK
 the-better-india,2026-12-17,,,35,OK
-eco-business,2026-12-17,,,15,OK
+eco-business,2026-12-17,,,14,OK
 agencia-publica,2026-12-17,,,10,OK
 forum-monnaie-libre,2026-12-17,,,3,OK
 adullact,2026-12-17,,,2,OK
