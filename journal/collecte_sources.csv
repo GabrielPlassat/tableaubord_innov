@@ -47,7 +47,7 @@ kai-fu-lee,2026-12-19,,,0,OK
 rui-ma,,2026-11-14,HTTP 404,0,ECHEC
 zeyi-yang,2026-12-19,,,0,OK
 scott-galloway,2026-12-19,,,0,OK
-cory-doctorow,2026-12-19,,,4,OK
+cory-doctorow,2026-12-19,,,3,OK
 tomi-adeyrun,,2026-11-14,HTTP 403,0,ECHEC
 andile-masuku,,2026-11-14,Aucun article lisible,0,ECHEC
 rebecca-enonchong,,2026-11-14,HTTP 404,0,ECHEC
@@ -105,7 +105,7 @@ scroll-in,2026-12-19,,,100,OK
 the-wire,,2026-11-14,Aucun article lisible,0,ECHEC
 mongabay-india,2026-12-19,,,11,OK
 amar-ujala,2026-12-19,,,11,OK
-dawn,2026-12-19,,,25,OK
+dawn,2026-12-19,,,28,OK
 the-daily-star-bangladesh,2026-12-19,,,0,OK
 mongabay-indonesia,2026-12-19,,,20,OK
 cnn-indonesia,2026-12-19,,,100,OK
@@ -127,15 +127,15 @@ el-desconcierto,,2026-11-14,HTTP 404,0,ECHEC
 animal-politico,,2026-11-14,HTTP 504,0,SIGNALEE
 attaqa,2026-12-19,,,10,OK
 al-jazeera-english,2026-12-19,,,25,OK
-the-national-eau,2026-12-19,,,95,OK
+the-national-eau,2026-12-19,,,85,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
-mada-masr,2026-12-19,,,4,OK
-tass,2026-12-19,,,100,OK
+mada-masr,2026-12-19,,,5,OK
+tass,2026-12-19,,,62,OK
 kommersant,2026-12-19,,,100,OK
 meduza,2026-12-19,,,30,OK
-global-voices,2026-12-19,,,11,OK
+global-voices,2026-12-19,2026-12-19,ConnectTimeout,0,ECHEC
 global-voices-en-francais,2026-12-19,,,2,OK
-dialogue-earth,2026-12-19,,,5,OK
+dialogue-earth,2026-12-19,,,6,OK
 dialogue-earth-en-espagnol,2026-12-19,,,2,OK
 ithome,2026-12-19,,,60,OK
 pandaily,2026-12-19,,,20,OK
