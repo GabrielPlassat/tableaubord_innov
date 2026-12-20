@@ -23,19 +23,19 @@ investing-com-petrole-commodites,2026-12-20,,,10,OK
 energytrend-prix-solaire,,2026-11-14,HTTP 404,0,ECHEC
 bloombergnef-batteries-energie,2026-12-20,,,2,OK
 fxstreet-devises-crypto,,2026-11-14,HTTP 403,0,ECHEC
-cointelegraph-bitcoin-crypto,2026-12-20,,,20,OK
+cointelegraph-bitcoin-crypto,2026-12-20,,,21,OK
 xinhua-economie-yuan-chine,,2026-11-14,ConnectionError,0,ECHEC
 epoch-ai-performances-llm,,2026-11-14,HTTP 404,0,ECHEC
-github-trending-tous-langages,2026-12-20,,,13,OK
-github-trending-python,2026-12-20,,,12,OK
-github-trending-javascript,2026-12-20,,,5,OK
+github-trending-tous-langages,2026-12-20,,,14,OK
+github-trending-python,2026-12-20,,,15,OK
+github-trending-javascript,2026-12-20,,,9,OK
 changelog-nightly,,2026-11-14,HTTP 404,0,ECHEC
 hugging-face-daily-papers,2026-12-20,,,50,OK
 hugging-face-blog-officiel,2026-12-20,,,12,OK
 hf-leaderboard-chatbot-arena,,2026-11-14,HTTP 401,0,ECHEC
 benedict-evans,2026-12-20,,,0,OK
 stephane-schultz-15marches,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
-azeem-azhar,2026-12-20,,,5,OK
+azeem-azhar,2026-12-20,,,4,OK
 jack-clark,2026-12-20,,,0,OK
 kate-raworth,2026-12-20,,,0,OK
 tariq-krim,2026-12-20,,,1,OK
@@ -115,8 +115,8 @@ cna-channel-newsasia,2026-12-20,,,20,OK
 allafrica-derniers-titres,2026-12-20,,,29,OK
 premium-times,2026-12-20,,,15,OK
 techcabal,2026-12-20,,,10,OK
-daily-maverick,2026-12-20,,,43,OK
-the-conversation-africa,2026-12-20,,,15,OK
+daily-maverick,2026-12-20,,,40,OK
+the-conversation-africa,2026-12-20,,,11,OK
 jeune-afrique,2026-12-20,,,30,OK
 addis-standard,,2026-11-14,HTTP 403,0,ECHEC
 mongabay-latam,2026-12-20,,,30,OK
@@ -125,12 +125,12 @@ folha-de-s-paulo,2026-12-20,,,100,OK
 ciper-chile,2026-12-20,,,16,OK
 el-desconcierto,,2026-11-14,HTTP 404,0,ECHEC
 animal-politico,,2026-11-14,HTTP 504,0,SIGNALEE
-attaqa,2026-12-20,,,10,OK
+attaqa,2026-12-20,,,9,OK
 al-jazeera-english,2026-12-20,,,25,OK
-the-national-eau,2026-12-20,,,77,OK
+the-national-eau,2026-12-20,,,75,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 mada-masr,2026-12-20,,,5,OK
-tass,2026-12-20,,,47,OK
+tass,2026-12-20,,,56,OK
 kommersant,2026-12-20,,,100,OK
 meduza,2026-12-20,,,30,OK
 global-voices,2026-12-20,,,12,OK
@@ -140,7 +140,7 @@ dialogue-earth-en-espagnol,2026-12-20,,,2,OK
 ithome,2026-12-20,,,60,OK
 pandaily,2026-12-20,,,20,OK
 sixth-tone,2026-12-20,,,51,OK
-pie-de-pagina,2026-12-20,,,9,OK
+pie-de-pagina,2026-12-20,,,8,OK
 rest-of-world,2026-12-20,,,2,OK
 reasons-to-be-cheerful,2026-12-20,,,5,OK
 shareable,2026-12-20,,,1,OK
