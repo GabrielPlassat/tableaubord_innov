@@ -16,3 +16,4 @@ date,tache,modele,batch,entree,sortie,cache_lu,cache_ecrit,cout_dollars,ref
 2026-12-15T03:47:22+00:00,etiquetage_sujets,claude-opus-5-5,True,100934,176958,259548,3018,2.0049,msgbatch_01QB4GZ3H7c9pNenwNpwXgWK
 2026-12-15T03:55:15+00:00,chasse_cas,claude-opus-5-5,False,9424,5939,0,0,0.1565,msg_011Ci2qVWskuFuPRUtu41U4T
 2026-12-15T03:56:18+00:00,synthese_europe,claude-opus-5-5,False,11332,4817,0,0,0.1417,msg_011Ci2qaLhiNcD6sKiYiW3Je
+2026-12-21T16:56:50+00:00,etiquetage_sujets,claude-opus-5-5,True,148575,253256,359142,3018,2.8732,msgbatch_01GREvBhR51vCcCmQAq5d1pK
