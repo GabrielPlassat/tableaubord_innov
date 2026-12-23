@@ -23,12 +23,12 @@ investing-com-petrole-commodites,2026-12-23,,,10,OK
 energytrend-prix-solaire,,2026-11-14,HTTP 404,0,ECHEC
 bloombergnef-batteries-energie,2026-12-23,,,1,OK
 fxstreet-devises-crypto,,2026-11-14,HTTP 403,0,ECHEC
-cointelegraph-bitcoin-crypto,2026-12-23,,,22,OK
+cointelegraph-bitcoin-crypto,2026-12-23,,,21,OK
 xinhua-economie-yuan-chine,,2026-11-14,ConnectionError,0,ECHEC
 epoch-ai-performances-llm,,2026-11-14,HTTP 404,0,ECHEC
-github-trending-tous-langages,2026-12-23,,,17,OK
-github-trending-python,2026-12-23,,,17,OK
-github-trending-javascript,2026-12-23,,,7,OK
+github-trending-tous-langages,2026-12-23,,,20,OK
+github-trending-python,2026-12-23,,,19,OK
+github-trending-javascript,2026-12-23,,,10,OK
 changelog-nightly,,2026-11-14,HTTP 404,0,ECHEC
 hugging-face-daily-papers,2026-12-23,,,50,OK
 hugging-face-blog-officiel,2026-12-23,,,8,OK
@@ -67,8 +67,8 @@ eur-lex-nouvelles-publications-en,,2026-11-14,Aucun article lisible,0,ECHEC
 eur-lex-nouvelles-publications-fr,,2026-11-14,Aucun article lisible,0,ECHEC
 ai-act-observatory,2026-12-23,,,0,OK
 federal-register-toutes-agences,2026-12-23,,,9,OK
-federal-register-dept-of-energy,2026-12-23,,,31,OK
-federal-register-dept-of-transportation,2026-12-23,,,71,OK
+federal-register-dept-of-energy,2026-12-23,,,27,OK
+federal-register-dept-of-transportation,2026-12-23,,,61,OK
 ftc-communiques-officiels,,2026-11-14,HTTP 403,0,ECHEC
 nist-actualites-standards-tech,2026-12-23,,,2,OK
 tech-policy-press,,2026-11-14,Aucun article lisible,0,ECHEC
@@ -84,7 +84,7 @@ techniques-ingenieur,,2026-11-14,Aucun article lisible,0,ECHEC
 decideurs-magazine,,2026-11-14,HTTP 404,0,ECHEC
 the-batch-deeplearning-ai,,2026-11-14,HTTP 403,0,ECHEC
 venturebeat-ai,,2026-11-14,HTTP 429,0,SIGNALEE
-nature-news,2026-12-23,,,42,OK
+nature-news,2026-12-23,,,44,OK
 commission-eu-dae-numerique-ia,2026-12-23,,,30,OK
 commission-eu-dg-ener-energie,2026-12-23,,,1,OK
 commission-eu-dg-move-transport,,2026-11-14,HTTP 404,0,ECHEC
@@ -103,19 +103,19 @@ hankyoreh-english,2026-12-23,,,30,OK
 the-hindu,2026-12-23,,,60,OK
 scroll-in,2026-12-23,,,100,OK
 the-wire,,2026-11-14,Aucun article lisible,0,ECHEC
-mongabay-india,2026-12-23,,,9,OK
+mongabay-india,2026-12-23,,,11,OK
 amar-ujala,2026-12-23,,,11,OK
 dawn,2026-12-23,,,26,OK
 the-daily-star-bangladesh,2026-12-23,,,0,OK
 mongabay-indonesia,2026-12-23,,,20,OK
-cnn-indonesia,2026-12-23,,,10,OK
-vnexpress,2026-12-23,,,49,OK
+cnn-indonesia,2026-12-23,,,100,OK
+vnexpress,2026-12-23,,,47,OK
 rappler,2026-12-23,,,10,OK
 cna-channel-newsasia,2026-12-23,,,20,OK
 allafrica-derniers-titres,2026-12-23,,,32,OK
 premium-times,2026-12-23,,,15,OK
 techcabal,2026-12-23,,,10,OK
-daily-maverick,2026-12-23,,,45,OK
+daily-maverick,2026-12-23,,,47,OK
 the-conversation-africa,2026-12-23,,,7,OK
 jeune-afrique,2026-12-23,,,30,OK
 addis-standard,,2026-11-14,HTTP 403,0,ECHEC
@@ -142,12 +142,12 @@ pandaily,2026-12-23,,,20,OK
 sixth-tone,2026-12-23,,,51,OK
 pie-de-pagina,2026-12-23,,,9,OK
 rest-of-world,2026-12-23,,,2,OK
-reasons-to-be-cheerful,2026-12-23,,,4,OK
+reasons-to-be-cheerful,2026-12-23,,,5,OK
 shareable,2026-12-23,,,0,OK
 the-news-coop,2026-12-23,,,12,OK
 yes-magazine,2026-12-23,,,3,OK
-the-better-india,2026-12-23,,,36,OK
-eco-business,2026-12-23,,,14,OK
+the-better-india,2026-12-23,,,37,OK
+eco-business,2026-12-23,,,15,OK
 agencia-publica,2026-12-23,,,10,OK
 forum-monnaie-libre,2026-12-23,,,2,OK
 adullact,2026-12-23,,,0,OK
