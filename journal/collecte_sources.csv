@@ -1,8 +1,8 @@
 id,dernier_succes,premier_echec,derniere_erreur,articles_dernier_passage,statut
-insee-informations-rapides,2026-12-24,,,9,OK
-insee-communiques-de-presse,2026-12-24,,,4,OK
+insee-informations-rapides,2026-12-24,,,8,OK
+insee-communiques-de-presse,2026-12-24,,,3,OK
 banque-de-france-publications,,2026-11-14,HTTP 404,0,ECHEC
-bce-communiques-officiels,2026-12-24,,,8,OK
+bce-communiques-officiels,2026-12-24,,,6,OK
 ocde-actualites,,2026-11-14,HTTP 403,0,ECHEC
 fmi-actualites,,2026-11-14,HTTP 404,0,ECHEC
 le-grand-continent,2026-12-24,,,10,OK
@@ -16,7 +16,7 @@ actu-environnement,,2026-11-14,HTTP 404,0,ECHEC
 revolution-energetique,2026-12-24,,,8,OK
 pv-magazine-france,2026-12-24,,,10,OK
 european-energy-review,,2026-11-14,SSLError,0,ECHEC
-carbon-brief,2026-12-24,,,3,OK
+carbon-brief,2026-12-24,,,2,OK
 oil-price,2026-12-24,,,15,OK
 enerzine,2026-12-24,,,10,OK
 investing-com-petrole-commodites,2026-12-24,,,10,OK
@@ -31,7 +31,7 @@ github-trending-python,2026-12-24,,,19,OK
 github-trending-javascript,2026-12-24,,,10,OK
 changelog-nightly,,2026-11-14,HTTP 404,0,ECHEC
 hugging-face-daily-papers,2026-12-24,,,50,OK
-hugging-face-blog-officiel,2026-12-24,,,5,OK
+hugging-face-blog-officiel,2026-12-24,,,4,OK
 hf-leaderboard-chatbot-arena,,2026-11-14,HTTP 401,0,ECHEC
 benedict-evans,2026-12-24,,,0,OK
 stephane-schultz-15marches,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
@@ -42,7 +42,7 @@ tariq-krim,2026-12-24,,,1,OK
 philippe-meda,2026-12-24,,,0,OK
 bernard-marr,2026-12-24,,,0,OK
 roger-spitz,,2026-11-14,HTTP 404,0,ECHEC
-tim-o-reilly,2026-12-24,,,3,OK
+tim-o-reilly,2026-12-24,,,2,OK
 kai-fu-lee,2026-12-24,,,0,OK
 rui-ma,,2026-11-14,HTTP 404,0,ECHEC
 zeyi-yang,2026-12-24,,,0,OK
@@ -66,11 +66,11 @@ parlement-eu-communiques-comites,,2026-11-14,HTTP 403,0,ECHEC
 eur-lex-nouvelles-publications-en,,2026-11-14,Aucun article lisible,0,ECHEC
 eur-lex-nouvelles-publications-fr,,2026-11-14,Aucun article lisible,0,ECHEC
 ai-act-observatory,2026-12-24,,,0,OK
-federal-register-toutes-agences,2026-12-24,,,12,OK
-federal-register-dept-of-energy,2026-12-24,,,27,OK
-federal-register-dept-of-transportation,2026-12-24,,,57,OK
+federal-register-toutes-agences,2026-12-24,,,14,OK
+federal-register-dept-of-energy,2026-12-24,,,33,OK
+federal-register-dept-of-transportation,2026-12-24,,,63,OK
 ftc-communiques-officiels,,2026-11-14,HTTP 403,0,ECHEC
-nist-actualites-standards-tech,2026-12-24,,,2,OK
+nist-actualites-standards-tech,2026-12-24,,,1,OK
 tech-policy-press,,2026-11-14,Aucun article lisible,0,ECHEC
 legifrance-journal-officiel,,2026-11-14,HTTP 403,0,ECHEC
 eea-agence-environnement-eu,2026-12-24,,,1,OK
@@ -103,14 +103,14 @@ hankyoreh-english,2026-12-24,,,30,OK
 the-hindu,2026-12-24,,,60,OK
 scroll-in,2026-12-24,,,100,OK
 the-wire,,2026-11-14,Aucun article lisible,0,ECHEC
-mongabay-india,2026-12-24,,,10,OK
+mongabay-india,2026-12-24,,,8,OK
 amar-ujala,2026-12-24,,,11,OK
-dawn,2026-12-24,,,25,OK
+dawn,2026-12-24,,,27,OK
 the-daily-star-bangladesh,2026-12-24,,,0,OK
 mongabay-indonesia,2026-12-24,,,20,OK
 cnn-indonesia,2026-12-24,,,100,OK
-vnexpress,2026-12-24,,,50,OK
-rappler,2026-12-24,,,10,OK
+vnexpress,2026-12-24,,,48,OK
+rappler,2026-12-24,2026-12-24,HTTP 403,0,ECHEC
 cna-channel-newsasia,2026-12-24,,,20,OK
 allafrica-derniers-titres,2026-12-24,,,32,OK
 premium-times,2026-12-24,,,15,OK
@@ -129,22 +129,22 @@ attaqa,2026-12-24,,,10,OK
 al-jazeera-english,2026-12-24,,,25,OK
 the-national-eau,2026-12-24,,,100,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
-mada-masr,2026-12-24,,,5,OK
+mada-masr,2026-12-24,,,6,OK
 tass,2026-12-24,,,100,OK
 kommersant,2026-12-24,,,100,OK
 meduza,2026-12-24,,,30,OK
 global-voices,2026-12-24,,,10,OK
 global-voices-en-francais,2026-12-24,,,1,OK
-dialogue-earth,2026-12-24,,,5,OK
-dialogue-earth-en-espagnol,2026-12-24,,,2,OK
+dialogue-earth,2026-12-24,,,6,OK
+dialogue-earth-en-espagnol,2026-12-24,,,1,OK
 ithome,2026-12-24,,,60,OK
 pandaily,2026-12-24,,,20,OK
 sixth-tone,2026-12-24,,,51,OK
 pie-de-pagina,2026-12-23,2026-12-24,HTTP 429,0,ECHEC
-rest-of-world,2026-12-24,,,3,OK
+rest-of-world,2026-12-24,,,2,OK
 reasons-to-be-cheerful,2026-12-24,,,3,OK
 shareable,2026-12-24,,,0,OK
-the-news-coop,2026-12-24,,,10,OK
+the-news-coop,2026-12-24,,,7,OK
 yes-magazine,2026-12-24,,,3,OK
 the-better-india,2026-12-24,,,37,OK
 eco-business,2026-12-24,,,15,OK
@@ -153,5 +153,5 @@ forum-monnaie-libre,2026-12-24,,,2,OK
 adullact,2026-12-24,,,0,OK
 eclipse-newsroom,2026-12-24,,,0,OK
 wiki-resilience-territoire,2026-12-24,,,0,OK
-wiki-triple-performance,2026-12-24,,,1,OK
+wiki-triple-performance,2026-12-24,,,0,OK
 forum-duniter,2026-12-24,,,2,OK
