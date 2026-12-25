@@ -1,14 +1,14 @@
 id,dernier_succes,premier_echec,derniere_erreur,articles_dernier_passage,statut
-insee-informations-rapides,2026-12-25,,,3,OK
-insee-communiques-de-presse,2026-12-25,,,3,OK
+insee-informations-rapides,2026-12-25,,,0,OK
+insee-communiques-de-presse,2026-12-25,,,2,OK
 banque-de-france-publications,,2026-11-14,HTTP 404,0,ECHEC
-bce-communiques-officiels,2026-12-25,,,5,OK
+bce-communiques-officiels,2026-12-25,,,4,OK
 ocde-actualites,,2026-11-14,HTTP 403,0,ECHEC
 fmi-actualites,,2026-11-14,HTTP 404,0,ECHEC
 le-grand-continent,2026-12-25,,,10,OK
 alternatives-economiques,2026-12-25,,,10,OK
 la-tribune-economie,2026-12-25,,,20,OK
-project-syndicate,2026-12-25,,,18,OK
+project-syndicate,2026-12-25,,,14,OK
 aie-actualites,,2026-11-14,HTTP 403,0,ECHEC
 rte-eco2mix-actualites,,2026-11-14,Aucun article lisible,0,ECHEC
 connaissance-des-energies,2026-12-25,,,1,OK
@@ -16,7 +16,7 @@ actu-environnement,,2026-11-14,HTTP 404,0,ECHEC
 revolution-energetique,2026-12-25,,,8,OK
 pv-magazine-france,2026-12-25,,,10,OK
 european-energy-review,,2026-11-14,SSLError,0,ECHEC
-carbon-brief,2026-12-25,,,1,OK
+carbon-brief,2026-12-25,,,0,OK
 oil-price,2026-12-25,,,15,OK
 enerzine,2026-12-25,,,10,OK
 investing-com-petrole-commodites,2026-12-25,,,10,OK
@@ -37,12 +37,12 @@ benedict-evans,2026-12-25,,,0,OK
 stephane-schultz-15marches,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 azeem-azhar,2026-12-25,,,5,OK
 jack-clark,2026-12-25,,,0,OK
-kate-raworth,2026-12-25,2026-12-25,Aucun article lisible,0,ECHEC
+kate-raworth,2026-12-25,,,0,OK
 tariq-krim,2026-12-25,,,1,OK
 philippe-meda,2026-12-25,,,0,OK
 bernard-marr,2026-12-25,,,0,OK
 roger-spitz,,2026-11-14,HTTP 404,0,ECHEC
-tim-o-reilly,2026-12-25,,,2,OK
+tim-o-reilly,2026-12-25,,,0,OK
 kai-fu-lee,2026-12-25,,,0,OK
 rui-ma,,2026-11-14,HTTP 404,0,ECHEC
 zeyi-yang,2026-12-25,,,0,OK
@@ -70,7 +70,7 @@ federal-register-toutes-agences,2026-12-25,,,13,OK
 federal-register-dept-of-energy,2026-12-25,,,32,OK
 federal-register-dept-of-transportation,2026-12-25,,,38,OK
 ftc-communiques-officiels,,2026-11-14,HTTP 403,0,ECHEC
-nist-actualites-standards-tech,2026-12-25,,,1,OK
+nist-actualites-standards-tech,2026-12-25,,,0,OK
 tech-policy-press,,2026-11-14,Aucun article lisible,0,ECHEC
 legifrance-journal-officiel,,2026-11-14,HTTP 403,0,ECHEC
 eea-agence-environnement-eu,2026-12-25,,,0,OK
@@ -78,13 +78,13 @@ mit-technology-review,2026-12-25,,,10,OK
 techcrunch,2026-12-25,,,20,OK
 wired,2026-12-25,,,50,OK
 the-verge,2026-12-25,,,10,OK
-next-inpact,2026-12-25,,,50,OK
+next-inpact,2026-12-25,,,46,OK
 usine-nouvelle,,2026-11-14,HTTP 403,0,ECHEC
 techniques-ingenieur,,2026-11-14,Aucun article lisible,0,ECHEC
 decideurs-magazine,,2026-11-14,HTTP 404,0,ECHEC
 the-batch-deeplearning-ai,,2026-11-14,HTTP 403,0,ECHEC
 venturebeat-ai,,2026-11-14,HTTP 429,0,SIGNALEE
-nature-news,2026-12-25,,,47,OK
+nature-news,2026-12-25,2026-12-25,HTTP 503,0,ECHEC
 commission-eu-dae-numerique-ia,2026-12-25,,,26,OK
 commission-eu-dg-ener-energie,2026-12-25,,,1,OK
 commission-eu-dg-move-transport,,2026-11-14,HTTP 404,0,ECHEC
@@ -103,7 +103,7 @@ hankyoreh-english,2026-12-25,,,30,OK
 the-hindu,2026-12-25,,,60,OK
 scroll-in,2026-12-25,,,100,OK
 the-wire,,2026-11-14,Aucun article lisible,0,ECHEC
-mongabay-india,2026-12-25,,,9,OK
+mongabay-india,2026-12-25,,,7,OK
 amar-ujala,2026-12-25,,,11,OK
 dawn,2026-12-25,,,29,OK
 the-daily-star-bangladesh,2026-12-25,,,0,OK
@@ -115,7 +115,7 @@ cna-channel-newsasia,2026-12-25,,,20,OK
 allafrica-derniers-titres,2026-12-25,,,30,OK
 premium-times,2026-12-25,,,15,OK
 techcabal,2026-12-25,,,10,OK
-daily-maverick,2026-12-25,,,42,OK
+daily-maverick,2026-12-25,,,39,OK
 the-conversation-africa,2026-12-25,,,8,OK
 jeune-afrique,2026-12-25,,,30,OK
 addis-standard,,2026-11-14,HTTP 403,0,ECHEC
@@ -133,7 +133,7 @@ mada-masr,2026-12-25,,,6,OK
 tass,2026-12-25,,,100,OK
 kommersant,2026-12-25,,,100,OK
 meduza,2026-12-25,,,30,OK
-global-voices,2026-12-25,,,10,OK
+global-voices,2026-12-25,,,9,OK
 global-voices-en-francais,2026-12-25,,,1,OK
 dialogue-earth,2026-12-25,,,6,OK
 dialogue-earth-en-espagnol,2026-12-25,,,1,OK
@@ -144,14 +144,14 @@ pie-de-pagina,2026-12-25,,,9,OK
 rest-of-world,2026-12-25,,,2,OK
 reasons-to-be-cheerful,2026-12-25,,,2,OK
 shareable,2026-12-25,,,0,OK
-the-news-coop,2026-12-25,,,7,OK
+the-news-coop,2026-12-25,,,5,OK
 yes-magazine,2026-12-25,,,3,OK
 the-better-india,2026-12-25,,,36,OK
 eco-business,2026-12-25,,,11,OK
-agencia-publica,2026-12-25,,,9,OK
+agencia-publica,2026-12-25,,,6,OK
 forum-monnaie-libre,2026-12-25,,,2,OK
 adullact,2026-12-25,,,0,OK
 eclipse-newsroom,2026-12-25,,,0,OK
 wiki-resilience-territoire,2026-12-25,,,0,OK
 wiki-triple-performance,2026-12-25,,,0,OK
-forum-duniter,2026-12-25,,,1,OK
+forum-duniter,2026-12-25,,,2,OK
