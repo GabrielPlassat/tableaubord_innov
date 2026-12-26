@@ -85,7 +85,7 @@ decideurs-magazine,,2026-11-14,HTTP 404,0,ECHEC
 the-batch-deeplearning-ai,,2026-11-14,HTTP 403,0,ECHEC
 venturebeat-ai,,2026-11-14,HTTP 429,0,SIGNALEE
 nature-news,2026-12-25,2026-12-25,HTTP 503,0,ECHEC
-commission-eu-dae-numerique-ia,2026-12-26,,,26,OK
+commission-eu-dae-numerique-ia,2026-12-26,,,25,OK
 commission-eu-dg-ener-energie,2026-12-26,,,1,OK
 commission-eu-dg-move-transport,,2026-11-14,HTTP 404,0,ECHEC
 commission-eu-dg-connect,,2026-11-14,HTTP 404,0,ECHEC
@@ -105,10 +105,10 @@ scroll-in,2026-12-26,,,100,OK
 the-wire,,2026-11-14,Aucun article lisible,0,ECHEC
 mongabay-india,2026-12-26,,,7,OK
 amar-ujala,2026-12-26,,,11,OK
-dawn,2026-12-26,,,24,OK
+dawn,2026-12-26,,,28,OK
 the-daily-star-bangladesh,2026-12-26,,,0,OK
-mongabay-indonesia,2026-12-26,,,20,OK
-cnn-indonesia,2026-12-26,,,100,OK
+mongabay-indonesia,2026-12-26,2026-12-26,HTTP 500,0,ECHEC
+cnn-indonesia,2026-12-26,,,10,OK
 vnexpress,2026-12-26,,,50,OK
 rappler,2026-12-26,,,10,OK
 cna-channel-newsasia,2026-12-26,,,20,OK
@@ -127,10 +127,10 @@ el-desconcierto,,2026-11-14,HTTP 404,0,ECHEC
 animal-politico,,2026-11-14,HTTP 504,0,SIGNALEE
 attaqa,2026-12-26,,,10,OK
 al-jazeera-english,2026-12-26,,,25,OK
-the-national-eau,2026-12-26,,,89,OK
+the-national-eau,2026-12-26,,,77,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 mada-masr,2026-12-26,,,6,OK
-tass,2026-12-26,,,100,OK
+tass,2026-12-26,,,53,OK
 kommersant,2026-12-26,,,100,OK
 meduza,2026-12-26,,,30,OK
 global-voices,2026-12-26,,,9,OK
@@ -146,7 +146,7 @@ reasons-to-be-cheerful,2026-12-26,,,2,OK
 shareable,2026-12-26,,,0,OK
 the-news-coop,2026-12-26,,,5,OK
 yes-magazine,2026-12-26,,,3,OK
-the-better-india,2026-12-26,,,35,OK
+the-better-india,2026-12-26,,,36,OK
 eco-business,2026-12-26,,,11,OK
 agencia-publica,2026-12-26,,,4,OK
 forum-monnaie-libre,2026-12-26,,,1,OK
