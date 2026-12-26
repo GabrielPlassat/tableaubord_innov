@@ -37,7 +37,7 @@ benedict-evans,2026-12-26,,,0,OK
 stephane-schultz-15marches,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 azeem-azhar,2026-12-26,,,5,OK
 jack-clark,2026-12-26,,,0,OK
-kate-raworth,2026-12-26,,,0,OK
+kate-raworth,2026-12-26,2026-12-26,Aucun article lisible,0,ECHEC
 tariq-krim,2026-12-26,,,1,OK
 philippe-meda,2026-12-26,,,0,OK
 bernard-marr,2026-12-26,,,0,OK
@@ -108,8 +108,8 @@ amar-ujala,2026-12-26,,,11,OK
 dawn,2026-12-26,,,28,OK
 the-daily-star-bangladesh,2026-12-26,,,0,OK
 mongabay-indonesia,2026-12-26,2026-12-26,HTTP 500,0,ECHEC
-cnn-indonesia,2026-12-26,,,10,OK
-vnexpress,2026-12-26,,,50,OK
+cnn-indonesia,2026-12-26,,,100,OK
+vnexpress,2026-12-26,2026-12-26,Aucun article lisible,0,ECHEC
 rappler,2026-12-26,,,10,OK
 cna-channel-newsasia,2026-12-26,,,20,OK
 allafrica-derniers-titres,2026-12-26,,,30,OK
@@ -127,13 +127,13 @@ el-desconcierto,,2026-11-14,HTTP 404,0,ECHEC
 animal-politico,,2026-11-14,HTTP 504,0,SIGNALEE
 attaqa,2026-12-26,,,10,OK
 al-jazeera-english,2026-12-26,,,25,OK
-the-national-eau,2026-12-26,,,77,OK
+the-national-eau,2026-12-26,,,76,OK
 arab-news,2026-11-14,2026-11-14,HTTP 403,0,ECHEC
 mada-masr,2026-12-26,,,6,OK
-tass,2026-12-26,,,53,OK
+tass,2026-12-26,,,38,OK
 kommersant,2026-12-26,,,100,OK
 meduza,2026-12-26,,,30,OK
-global-voices,2026-12-26,,,9,OK
+global-voices,2026-12-26,,,8,OK
 global-voices-en-francais,2026-12-26,,,1,OK
 dialogue-earth,2026-12-26,,,5,OK
 dialogue-earth-en-espagnol,2026-12-26,,,1,OK
@@ -153,5 +153,5 @@ forum-monnaie-libre,2026-12-26,,,1,OK
 adullact,2026-12-26,,,0,OK
 eclipse-newsroom,2026-12-26,,,0,OK
 wiki-resilience-territoire,2026-12-26,,,0,OK
-wiki-triple-performance,2026-12-26,,,0,OK
+wiki-triple-performance,2026-12-26,2026-12-26,ConnectTimeout,0,ECHEC
 forum-duniter,2026-12-26,,,2,OK
